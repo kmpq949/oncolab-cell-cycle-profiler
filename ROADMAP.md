@@ -15,11 +15,16 @@
 - **Time-Zero (T0) GI50 & GR50 Pharmacology (Completed)**: Genuine Hafner `GR50`/`GRmax` and `GI50`/`Gmax` strictly gated on explicit T0 baseline wells or separate-plate T0 measurements.
 - **Extended Harmony Variants & Section 25 Biological Edge-Case Suite (Completed)**: UTF-16LE, missing `[Data]`, `[Object Results]`, 0-based coordinates, aneuploid/batch-shifted calibration, overlapping DNA, weak staining, ambiguous marker conflicts, and bootstrap threshold stability tests.
 
-## Release v0.3.0 (Planned Next Phase — Real Instrument Verification & Phase 6 Advanced Modules)
+## Release v0.3.0 (Current — Phase 6 Complete)
 
-1. **Real Instrument Regression Verification**: Validate against anonymized real Revvity/PerkinElmer Operetta / Operetta CLS Harmony 4.x & 5.x TXT exports, manual Harmony classifications, and orthogonal flow cytometry datasets.
-2. **Windows x64 Host Verification & Standalone Packaging**: End-to-end installer and runtime validation on a Windows 10/11 x64 host.
-3. **Exploratory High-Dimensional Phenotyping (Phase 6)**: PCA, UMAP, PHATE, HDBSCAN, and K-means strictly separated from marker-based biological cell-cycle assignment.
-4. **Supervised ML Cell-Cycle Classifier**: Random Forest / Gradient Boosting with probability calibration evaluated strictly on held-out biological experiments.
-5. **3D Spheroid & Patient-Derived Organoid (PDO) Spatial Profiler**: Per-organoid heterogeneity, depth-attenuation diagnostics, and peripheral-vs-central composition analysis.
-6. **Optional Enterprise-Approved AI Interpretation Adapter**: Disabled by default; strictly read-only.
+- **Exploratory High-Dimensional Phenotyping (Completed)**: PCA, Diffusion (PHATE-inspired), UMAP/Spectral fallback, HDBSCAN, K-Means, reference-compound cosine similarity, putative proliferating resistant subpopulation discovery, and feature importance — strictly decoupled from biological cell-cycle assignment.
+- **Calibrated Supervised ML Evaluator (Completed)**: Random Forest & HistGradientBoosting with Isotonic/Sigmoid probability calibration evaluated strictly on held-out wells or biological replicates (`GroupKFold`, zero intra-well leakage).
+- **3D Spheroid & Patient-Derived Organoid (PDO) Spatial Profiler (Completed)**: Per-organoid composition & heterogeneity, Core-vs-Periphery radial profiling, Z-depth fluorescence attenuation diagnostics (no automatic unvalidated correction), and bundled 3D PDO synthetic fixture.
+- **Read-Only Scientific Interpretation Assistant (Completed)**: Local deterministic scientific brief separating observations from tentative hypotheses with external AI strictly disabled by default.
+- **Standalone Windows Packaging & OncoLab Studio Platform Integration (Completed)**: Standardized `/api/module-manifest` contract and PyInstaller Windows x64 bundle spec & builder.
+
+## Post-v0.3.0 Field Validation & Deployment Milestones
+
+1. **Real Instrument Regression Verification**: Import and validate against anonymized real Revvity/PerkinElmer Operetta / Operetta CLS Harmony 4.x & 5.x TXT exports, manual Harmony classifications, and orthogonal EdU/DAPI flow cytometry datasets.
+2. **Physical Windows 10/11 x64 Packaging Verification**: Build and sign `dist/OncoLabCellCycleProfiler` on an enterprise Windows x64 host via `packaging/build_windows_bundle.ps1`.
+3. **Enterprise Approved AI Connector Testing**: Optional validation of an approved internal enterprise LLM gateway when explicitly enabled by IT governance.

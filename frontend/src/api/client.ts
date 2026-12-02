@@ -81,7 +81,7 @@ export const api = {
     if (params.delimiter) fd.append('delimiter', params.delimiter);
     return apiFetch<Dataset>('/api/import/commit', { method: 'POST', body: fd });
   },
-  loadExample: (exampleKey: 'synthetic_96well' | 'synthetic_384well') =>
+  loadExample: (exampleKey: 'synthetic_96well' | 'synthetic_384well' | 'synthetic_3d_organoids') =>
     apiFetch<{ project_id: string; experiment_id: string; dataset: Dataset; plate_map: PlateMap | null }>(
       `/api/import/load-example?example_key=${encodeURIComponent(exampleKey)}`,
       { method: 'POST' }
@@ -332,4 +332,47 @@ export const api = {
     a.remove();
     URL.revokeObjectURL(url);
   },
+
+  // Phase 6: Exploratory Phenotyping, Calibrated ML, 3D Organoids, Interpretation & Manifest
+  moduleManifest: () => apiFetch<any>('/api/module-manifest'),
+  runPhenotyping: (payload: {
+    run_id: string;
+    embedding_method: 'pca' | 'umap' | 'diffusion_phate';
+    cluster_method: 'hdbscan' | 'kmeans';
+    n_clusters?: number;
+    max_cells?: number;
+  }) =>
+    apiFetch<any>('/api/analysis/phenotyping', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  evaluateML: (payload: {
+    run_id: string;
+    model_type: 'random_forest' | 'gradient_boosting';
+    calibration_method: 'isotonic' | 'sigmoid';
+    group_by: 'well' | 'biological_replicate';
+  }) =>
+    apiFetch<any>('/api/analysis/ml-evaluate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  analyzeOrganoids3D: (payload: {
+    run_id: string;
+    core_radius_fraction?: number;
+    min_cells_per_organoid?: number;
+    n_depth_bins?: number;
+  }) =>
+    apiFetch<any>('/api/analysis/organoids-3d', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  interpretRun: (payload: { run_id: string; denominator: string; pharmacology_endpoint?: string }) =>
+    apiFetch<any>('/api/analysis/interpret', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
 };

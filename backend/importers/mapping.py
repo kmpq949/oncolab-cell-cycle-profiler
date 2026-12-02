@@ -59,9 +59,9 @@ MAPPING_PATTERNS: dict[str, list[tuple[str, float]]] = {
     "nuclear_texture": [
         (r"texture|haralick|ser\s", 9.0),
     ],
-    "x_position": [(r"^(position\s*)?x(\s*\[.*\])?$", 9.0), (r"centroid.*x", 9.0)],
-    "y_position": [(r"^(position\s*)?y(\s*\[.*\])?$", 9.0), (r"centroid.*y", 9.0)],
-    "z_position": [(r"^(position\s*)?z(\s*\[.*\])?$", 9.0), (r"^plane$", 8.0), (r"depth", 8.0)],
+    "x_position": [(r"^(position\s*)?x(\s*\[.*\])?$", 9.0), (r"x[-_\s]*position", 10.0), (r"centroid.*x", 9.0)],
+    "y_position": [(r"^(position\s*)?y(\s*\[.*\])?$", 9.0), (r"y[-_\s]*position", 10.0), (r"centroid.*y", 9.0)],
+    "z_position": [(r"^(position\s*)?z(\s*\[.*\])?$", 9.0), (r"z[-_\s]*position", 10.0), (r"^plane$", 8.0), (r"depth", 8.0)],
     "organoid_id": [(r"organoid.*id", 11.0), (r"spheroid.*id", 10.0)],
     "ki67_intensity": [(r"ki[-_\s]*67", 11.0)],
     "gh2ax_intensity": [(r"(gamma|g)[-_\s]*h2ax|h2ax", 11.0)],

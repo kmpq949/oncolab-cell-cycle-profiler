@@ -1,0 +1,17 @@
+well_id,cell_line,organoid_model,model_type,compound,concentration,concentration_unit,treatment_duration_h,time_point,biological_replicate,technical_replicate,condition,control_type,notes
+A01,CRC-PDO-04,CRC-PDO-04,pdo_organoid,DMSO,0.1,%,48,48h,Rep1,1,DMSO,vehicle_dmso,Synthetic 3D PDO with proliferating rim and Z-depth attenuation
+A02,CRC-PDO-04,CRC-PDO-04,pdo_organoid,DMSO,0.1,%,48,48h,Rep2,2,DMSO,vehicle_dmso,Synthetic 3D PDO with proliferating rim and Z-depth attenuation
+A03,CRC-PDO-04,CRC-PDO-04,pdo_organoid,DMSO,0.1,%,48,48h,Rep1,3,DMSO,vehicle_dmso,Synthetic 3D PDO with proliferating rim and Z-depth attenuation
+A04,CRC-PDO-04,CRC-PDO-04,pdo_organoid,DMSO,0.1,%,48,48h,Rep2,4,DMSO,vehicle_dmso,Synthetic 3D PDO with proliferating rim and Z-depth attenuation
+B01,CRC-PDO-04,CRC-PDO-04,pdo_organoid,Palbociclib,1000.0,nM,48,48h,Rep1,1,Palbociclib,treatment,Synthetic 3D PDO with proliferating rim and Z-depth attenuation
+B02,CRC-PDO-04,CRC-PDO-04,pdo_organoid,Palbociclib,1000.0,nM,48,48h,Rep2,2,Palbociclib,treatment,Synthetic 3D PDO with proliferating rim and Z-depth attenuation
+B03,CRC-PDO-04,CRC-PDO-04,pdo_organoid,Palbociclib,1000.0,nM,48,48h,Rep1,3,Palbociclib,treatment,Synthetic 3D PDO with proliferating rim and Z-depth attenuation
+B04,CRC-PDO-04,CRC-PDO-04,pdo_organoid,Palbociclib,1000.0,nM,48,48h,Rep2,4,Palbociclib,treatment,Synthetic 3D PDO with proliferating rim and Z-depth attenuation
+C01,CRC-PDO-04,CRC-PDO-04,pdo_organoid,Nocodazole,300.0,nM,48,48h,Rep1,1,Nocodazole,mitotic_enrichment,Synthetic 3D PDO with proliferating rim and Z-depth attenuation
+C02,CRC-PDO-04,CRC-PDO-04,pdo_organoid,Nocodazole,300.0,nM,48,48h,Rep2,2,Nocodazole,mitotic_enrichment,Synthetic 3D PDO with proliferating rim and Z-depth attenuation
+C03,CRC-PDO-04,CRC-PDO-04,pdo_organoid,Nocodazole,300.0,nM,48,48h,Rep1,3,Nocodazole,mitotic_enrichment,Synthetic 3D PDO with proliferating rim and Z-depth attenuation
+C04,CRC-PDO-04,CRC-PDO-04,pdo_organoid,Nocodazole,300.0,nM,48,48h,Rep2,4,Nocodazole,mitotic_enrichment,Synthetic 3D PDO with proliferating rim and Z-depth attenuation
+D01,CRC-PDO-04,CRC-PDO-04,pdo_organoid,Staurosporine,1000.0,nM,48,48h,Rep1,1,Staurosporine,apoptosis_positive,Synthetic 3D PDO with proliferating rim and Z-depth attenuation
+D02,CRC-PDO-04,CRC-PDO-04,pdo_organoid,Staurosporine,1000.0,nM,48,48h,Rep2,2,Staurosporine,apoptosis_positive,Synthetic 3D PDO with proliferating rim and Z-depth attenuation
+D03,CRC-PDO-04,CRC-PDO-04,pdo_organoid,Staurosporine,1000.0,nM,48,48h,Rep1,3,Staurosporine,apoptosis_positive,Synthetic 3D PDO with proliferating rim and Z-depth attenuation
+D04,CRC-PDO-04,CRC-PDO-04,pdo_organoid,Staurosporine,1000.0,nM,48,48h,Rep2,4,Staurosporine,apoptosis_positive,Synthetic 3D PDO with proliferating rim and Z-depth attenuation

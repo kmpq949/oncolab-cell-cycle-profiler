@@ -21,6 +21,7 @@ from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Res
 from fastapi.staticfiles import StaticFiles
 
 from backend.classification.engine import SCIENTIFIC_LIMITATIONS, classify_cells
+from backend.classification.ml_classifier import evaluate_supervised_ml_classifier
 from backend.core.config import (
     APP_NAME,
     APP_VERSION,
@@ -43,16 +44,21 @@ from backend.core.models import (
     FigureDataRequest,
     FigureExportRequest,
     GateTemplateCreate,
+    InterpretationRequest,
     MappingTemplateCreate,
+    Organoid3DRequest,
     PharmacologyRequest,
+    PhenotypingRequest,
     PlateMapSaveRequest,
     PlotRequest,
     ProjectCreate,
     QCConfig,
     RunClassificationRequest,
+    SupervisedMLRequest,
     ThresholdEstimateRequest,
     WellAnnotation,
 )
+from backend.core.module_manifest import get_module_manifest
 from backend.dna_calibration.engine import calibrate_dna_content
 from backend.gating.assistant import generate_gate_quality_report
 from backend.gating.gates import build_plot_payload, list_gate_templates, save_gate_template
@@ -70,6 +76,7 @@ from backend.importers.mapping import (
     validate_column_mapping,
 )
 from backend.pharmacology.fitting import run_pharmacology_analysis
+from backend.phenotyping.engine import run_exploratory_phenotyping
 from backend.plate_mapping.service import (
     export_plate_map_csv,
     get_plate_map,
@@ -98,6 +105,8 @@ from backend.reporting.exporter import (
     export_well_summaries_csv,
 )
 from backend.reporting.figures import FIGURE_CATALOG, build_figure_data, render_publication_figure
+from backend.reporting.interpreter import generate_structured_interpretation, get_ai_policy_status
+from backend.spatial_3d.engine import analyze_3d_organoids
 from backend.statistics.comparison import compare_runs_payload
 from backend.statistics.summaries import (
     DENOMINATOR_LABELS,
@@ -159,13 +168,14 @@ async def reject_non_localhost_origin(request: Request, call_next):
 def health() -> dict[str, Any]:
     examples_dir = REPO_ROOT / "examples"
     available_examples = []
-    for key, sub, txt_name, pm_name, fmt in [
-        ("synthetic_96well", "synthetic_96well", "harmony_96well_synthetic.txt", "plate_map_96well.csv", 96),
-        ("synthetic_384well", "synthetic_384well", "harmony_384well_synthetic.txt", "plate_map_384well.csv", 384),
+    for key, sub, txt_name, pm_name, fmt, lbl in [
+        ("synthetic_96well", "synthetic_96well", "harmony_96well_synthetic.txt", "plate_map_96well.csv", 96, "Synthetic 96-Well Harmony Assay"),
+        ("synthetic_384well", "synthetic_384well", "harmony_384well_synthetic.txt", "plate_map_384well.csv", 384, "Synthetic 384-Well Harmony Assay"),
+        ("synthetic_3d_organoids", "synthetic_3d_organoids", "harmony_3d_organoids_synthetic.txt", "plate_map_3d_organoids.csv", 96, "Synthetic 3D Organoid (PDO) Assay"),
     ]:
         if (examples_dir / sub / txt_name).exists():
             available_examples.append(
-                {"key": key, "label": f"Synthetic {fmt}-Well Harmony Assay", "plate_format": fmt, "txt": txt_name, "plate_map": pm_name}
+                {"key": key, "label": lbl, "plate_format": fmt, "txt": txt_name, "plate_map": pm_name}
             )
     return {
         "status": "ok",
@@ -178,9 +188,16 @@ def health() -> dict[str, Any]:
         "denominator_labels": DENOMINATOR_LABELS,
         "well_metrics": WELL_METRIC_CATALOG,
         "figure_catalog": FIGURE_CATALOG,
+        "ai_policy": get_ai_policy_status(),
         "scientific_limitations": SCIENTIFIC_LIMITATIONS,
         "available_examples": available_examples,
     }
+
+
+@app.get("/api/module-manifest")
+def api_module_manifest() -> dict[str, Any]:
+    """Return OncoLab Studio platform integration contract & capabilities manifest."""
+    return get_module_manifest()
 
 
 # ---------------------------------------------------------------------------
@@ -471,6 +488,7 @@ def api_load_example(
     spec = {
         "synthetic_96well": ("synthetic_96well", "harmony_96well_synthetic.txt", "plate_map_96well.csv", 96, "Synthetic 96-Well Cell Cycle Assay"),
         "synthetic_384well": ("synthetic_384well", "harmony_384well_synthetic.txt", "plate_map_384well.csv", 384, "Synthetic 384-Well Dose-Response Assay"),
+        "synthetic_3d_organoids": ("synthetic_3d_organoids", "harmony_3d_organoids_synthetic.txt", "plate_map_3d_organoids.csv", 96, "Synthetic 3D Organoid (PDO) Assay"),
     }.get(example_key)
     if not spec:
         raise HTTPException(status_code=404, detail=f"Unknown example dataset '{example_key}'.")
@@ -1208,6 +1226,71 @@ def api_export_figure_render(payload: FigureExportRequest) -> Response:
         )
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f"Figure export failed: {exc}") from exc
+
+
+# ---------------------------------------------------------------------------
+# Phase 6: Exploratory Phenotyping, Calibrated Supervised ML, 3D Organoids & Interpretation
+# ---------------------------------------------------------------------------
+
+@app.post("/api/analysis/phenotyping")
+def api_exploratory_phenotyping(payload: PhenotypingRequest) -> dict[str, Any]:
+    run, ds, pm, _ = _load_run_bundle(payload.run_id)
+    mapping = ColumnMapping(**(ds.get("mapping") or {}))
+    try:
+        return run_exploratory_phenotyping(
+            classified_parquet_path=Path(run["classified_parquet_path"]),
+            mapping=mapping,
+            plate_map_wells=pm["wells"] if pm else None,
+            embedding_method=payload.embedding_method,
+            cluster_method=payload.cluster_method,
+            n_clusters=payload.n_clusters,
+            max_cells=payload.max_cells,
+            extra_features=payload.extra_features,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/analysis/ml-evaluate")
+def api_ml_evaluate(payload: SupervisedMLRequest) -> dict[str, Any]:
+    run, ds, pm, _ = _load_run_bundle(payload.run_id)
+    mapping = ColumnMapping(**(ds.get("mapping") or {}))
+    try:
+        return evaluate_supervised_ml_classifier(
+            classified_parquet_path=Path(run["classified_parquet_path"]),
+            mapping=mapping,
+            plate_map_wells=pm["wells"] if pm else None,
+            model_type=payload.model_type,
+            calibration_method=payload.calibration_method,
+            group_by=payload.group_by,
+            max_cells=payload.max_cells,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/analysis/organoids-3d")
+def api_organoids_3d(payload: Organoid3DRequest) -> dict[str, Any]:
+    run, ds, pm, _ = _load_run_bundle(payload.run_id)
+    mapping = ColumnMapping(**(ds.get("mapping") or {}))
+    try:
+        return analyze_3d_organoids(
+            classified_parquet_path=Path(run["classified_parquet_path"]),
+            mapping=mapping,
+            plate_map_wells=pm["wells"] if pm else None,
+            core_radius_fraction=payload.core_radius_fraction,
+            min_cells_per_organoid=payload.min_cells_per_organoid,
+            n_depth_bins=payload.n_depth_bins,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/analysis/interpret")
+def api_interpret_run(payload: InterpretationRequest) -> dict[str, Any]:
+    run, _, _, summ = _load_run_bundle(payload.run_id, denominator=payload.denominator)
+    pharm = run_pharmacology_analysis(summ["wells"], endpoint=payload.pharmacology_endpoint)
+    return generate_structured_interpretation(run, summ, pharmacology_payload=pharm)
 
 
 # ---------------------------------------------------------------------------

@@ -2,6 +2,9 @@ import React, { useEffect, useState } from 'react';
 import {
   Activity,
   BarChart3,
+  BookOpen,
+  Box,
+  Brain,
   Download,
   FlaskConical,
   GitCompare,
@@ -30,7 +33,10 @@ import { ComparisonView } from './views/ComparisonView';
 import { DashboardView } from './views/DashboardView';
 import { ExportAndHistoryView } from './views/ExportAndHistoryView';
 import { ImportMappingView } from './views/ImportMappingView';
+import { InterpretationView } from './views/InterpretationView';
+import { Organoid3DSpatialView } from './views/Organoid3DSpatialView';
 import { PharmacologyView } from './views/PharmacologyView';
+import { PhenotypingAndMLView } from './views/PhenotypingAndMLView';
 import { PlateMapDesignerView } from './views/PlateMapDesignerView';
 import { PlateViewerAndAnalysisView } from './views/PlateViewerAndAnalysisView';
 import { QCAndCalibrationView } from './views/QCAndCalibrationView';
@@ -209,6 +215,14 @@ export const App: React.FC = () => {
       ],
     },
     {
+      title: 'Advanced & 3D',
+      items: [
+        { id: 'phenotyping', label: 'Phenotyping & ML', icon: Brain },
+        { id: 'organoids_3d', label: '3D Organoid Spatial', icon: Box },
+        { id: 'interpret', label: 'Scientific Brief', icon: BookOpen },
+      ],
+    },
+    {
       title: 'Results & Settings',
       items: [
         { id: 'figures', label: 'Scientific Figures Studio', icon: BarChart3 },
@@ -231,7 +245,7 @@ export const App: React.FC = () => {
               OncoLab Studio — Cell Cycle &amp; Apoptosis Profiler
             </div>
             <div className="text-[11px] text-slate-300">
-              v0.2.0 • Local-First High-Content Screening Analysis
+              v0.3.0 • Local-First High-Content Screening Analysis
             </div>
           </div>
           <span className="ml-2 px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[10px] font-semibold uppercase tracking-wider">
@@ -449,6 +463,18 @@ export const App: React.FC = () => {
               denominator={denominator}
               darkMode={darkMode}
             />
+          )}
+
+          {activeTab === 'phenotyping' && (
+            <PhenotypingAndMLView activeRun={activeRun} darkMode={darkMode} />
+          )}
+
+          {activeTab === 'organoids_3d' && (
+            <Organoid3DSpatialView activeRun={activeRun} darkMode={darkMode} />
+          )}
+
+          {activeTab === 'interpret' && (
+            <InterpretationView activeRun={activeRun} denominator={denominator} />
           )}
 
           {activeTab === 'export' && (

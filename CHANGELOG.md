@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.3.0] — 2026-12-01 (Phase 6 Complete — Exploratory Phenotyping, Calibrated ML, 3D Organoids, Interpretation & Standalone Packaging)
+
+### Added
+- **Exploratory High-Dimensional Phenotyping Engine** (`backend/phenotyping/engine.py`, `frontend/src/views/PhenotypingAndMLView.tsx`):
+  - Supports PCA, Diffusion-Potential (PHATE-inspired manifold embedding), UMAP (with explicit Spectral Diffusion fallback when `umap-learn` is absent), HDBSCAN, and K-Means clustering.
+  - Reference-compound phenotypic cosine similarity matching, putative proliferating resistant subpopulation discovery, and Random Forest cluster feature importance.
+  - Strictly preserves marker-based biological cell-cycle classifications alongside exploratory outputs.
+- **Calibrated Supervised ML Evaluator** (`backend/classification/ml_classifier.py`):
+  - Random Forest and HistGradientBoosting wrapped in Isotonic / Sigmoid `CalibratedClassifierCV`.
+  - Evaluated strictly via `GroupKFold` across held-out wells or biological replicates (zero intra-well leakage), reporting held-out accuracy, macro/weighted F1, calibrated Brier score, and confusion matrix.
+- **3D Spheroid & Patient-Derived Organoid (PDO) Spatial Profiler** (`backend/spatial_3d/engine.py`, `frontend/src/views/Organoid3DSpatialView.tsx`):
+  - Per-organoid cell-cycle composition, organoid-to-organoid variability (CV%), radial Core-vs-Periphery heterogeneity, and Z-depth fluorescence attenuation diagnostics (without applying unvalidated automatic depth correction).
+  - Bundled synthetic 3D Organoid PDO fixture (`examples/synthetic_3d_organoids/`: 64 organoids, 5,348 cells across 16 wells with X/Y/Z coordinates and proliferating rim vs core gradients).
+- **Read-Only Scientific Interpretation Assistant** (`backend/reporting/interpreter.py`, `frontend/src/views/InterpretationView.tsx`):
+  - Local deterministic scientific brief separating observed metrics from tentative biological interpretations and recommended orthogonal follow-ups; external AI disabled by default (`ONCOLAB_EXTERNAL_AI_ENABLED=false`).
+- **OncoLab Studio Platform Module Manifest & Standalone Windows Packaging**:
+  - Added `GET /api/module-manifest` (`backend/core/module_manifest.py`) for OncoLab Studio platform integration.
+  - Added PyInstaller standalone Windows bundle spec (`packaging/oncolab_profiler.spec`) and builder (`packaging/build_windows_bundle.ps1`).
+
 ## [0.2.0] — 2026-12-01 (Multi-Plate Comparison, Publication Figures Studio & Extended Edge-Case Validation)
 
 ### Added

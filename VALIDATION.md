@@ -71,16 +71,16 @@ Executed via `uv run python benchmarks/run_benchmarks.py` (Ubuntu 24.04 x64 Linu
 
 ---
 
-## 3. Automated Verification Summary (`v0.2.0`)
+## 3. Automated Verification Summary (`v0.3.0`)
 
 - **Python Linting (`ruff check`)**: Passing (0 issues).
-- **Python Automated Tests (`pytest`)**: **19/19 passing** across unit, scientific, Section 25 biological edge cases (aneuploid/batch-shifted calibration, overlapping DNA, weak staining, dual EdU+/pH3+ & fragmented apoptotic nuclei, bootstrap threshold stability, T0 GI50/GR50), Harmony 4.9/5.1 format variants (UTF-16LE, missing `[Data]`, `[Object Results]`, 0-based coords), batch import, cross-run comparison, and vector SVG/PDF/PNG/TIFF figure rendering.
+- **Python Automated Tests (`pytest`)**: **22/22 passing** across unit, scientific, Section 25 edge cases, Harmony 4.9/5.1 format variants, batch import, cross-run comparison, vector SVG/PDF/PNG/TIFF figure rendering, exploratory phenotyping (PCA/Diffusion/HDBSCAN/K-Means/resistance), calibrated supervised ML held-out group CV, 3D PDO Core-vs-Periphery & Z-depth attenuation profiling, read-only scientific interpretation, and OncoLab module manifest.
 - **Python Vulnerability Audit (`pip-audit`)**: 0 known vulnerabilities (`pyarrow 23.0.1`, `matplotlib 3.11.2`, `pillow 13.0.0`).
 - **Frontend TypeScript (`tsc --noEmit`)**: Passing (0 errors).
 - **Frontend ESLint**: Passing (0 errors, 0 warnings).
 - **Frontend Unit Tests (`vitest`)**: 2/2 passing.
 - **Frontend Production Build (`vite build`)**: Passing (zero external CDN dependencies).
-- **Live Server Smoke Test (`scripts/verify_live_launch.py`)**: Verified HTTP 200 on `/`, `/api/health` (`v0.2.0`), and `/api/import/load-example` bound to `127.0.0.1`.
+- **Live Server Smoke Test (`scripts/verify_live_launch.py`)**: Verified HTTP 200 on `/`, `/api/health` (`v0.3.0`), and `/api/import/load-example` bound to `127.0.0.1`.
 
 ---
 

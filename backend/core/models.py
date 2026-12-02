@@ -263,3 +263,33 @@ class GateTemplateCreate(BaseModel):
     name: str = Field(..., min_length=1, max_length=150)
     description: str = ""
     config: dict[str, Any]
+
+
+class PhenotypingRequest(BaseModel):
+    run_id: str
+    embedding_method: Literal["pca", "umap", "diffusion_phate"] = "pca"
+    cluster_method: Literal["hdbscan", "kmeans"] = "hdbscan"
+    n_clusters: int = 6
+    max_cells: int = 6000
+    extra_features: list[str] = Field(default_factory=list)
+
+
+class SupervisedMLRequest(BaseModel):
+    run_id: str
+    model_type: Literal["random_forest", "gradient_boosting"] = "random_forest"
+    calibration_method: Literal["isotonic", "sigmoid"] = "isotonic"
+    group_by: Literal["well", "biological_replicate"] = "well"
+    max_cells: int = 10_000
+
+
+class Organoid3DRequest(BaseModel):
+    run_id: str
+    core_radius_fraction: float = 0.55
+    min_cells_per_organoid: int = 15
+    n_depth_bins: int = 8
+
+
+class InterpretationRequest(BaseModel):
+    run_id: str
+    denominator: Literal["all_detected", "qc_passed", "non_apoptotic", "classifiable"] = "qc_passed"
+    pharmacology_endpoint: str = "pct_s"

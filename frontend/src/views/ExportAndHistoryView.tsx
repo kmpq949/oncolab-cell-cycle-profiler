@@ -197,25 +197,33 @@ export const ExportAndHistoryView: React.FC<ExportAndHistoryViewProps> = ({
 
         <div className="sci-card p-5 space-y-2.5 text-xs">
           <h3 className="text-sm font-semibold text-navy-900 dark:text-white flex items-center gap-2">
-            <Lock className="h-4 w-4 text-slate-400" /> Planned Modules (Unavailable in v0.1.0)
+            <Lock className="h-4 w-4 text-teal-600" /> OncoLab Studio Platform Integration &amp; Governance (v0.3.0)
           </h3>
           <p className="text-slate-500">
-            Per staged scientific development, the following Phase 6 modules are intentionally marked unavailable in v0.1.0 rather than stubbed with placeholder outputs:
+            All Phase 1–6 scientific modules are active locally. This standalone module exposes a standardized platform contract for host integration:
           </p>
           <ul className="space-y-1.5 text-slate-600 dark:text-slate-300">
             <li className="p-2 rounded bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700">
-              <strong>High-Dimensional Phenotyping (PCA / UMAP / PHATE / HDBSCAN)</strong> — Planned for v0.2+ (exploratory only).
+              <strong>Exploratory High-Dimensional Phenotyping</strong> — PCA, Diffusion (PHATE-like), UMAP/Spectral, HDBSCAN, K-Means, Reference Similarity &amp; Resistant Subpopulations.
             </li>
             <li className="p-2 rounded bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700">
-              <strong>Supervised ML Cell-Cycle Classifier (RF / GBDT with Held-Out Validation)</strong> — Planned for v0.2+.
+              <strong>Calibrated Supervised ML Evaluator</strong> — Random Forest &amp; Gradient Boosting with Isotonic/Sigmoid calibration and held-out group CV.
             </li>
             <li className="p-2 rounded bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700">
-              <strong>3D Organoid Spatial Depth &amp; Core-vs-Periphery Profiler</strong> — Planned for v0.2+.
+              <strong>3D Spheroid &amp; PDO Spatial Profiler</strong> — Per-organoid heterogeneity, Core-vs-Periphery gradients &amp; Z-depth attenuation diagnostics.
             </li>
             <li className="p-2 rounded bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700">
-              <strong>Enterprise Approved AI Interpretation Connector</strong> — Disabled by default; planned for v0.2+.
+              <strong>Read-Only Interpretation Assistant</strong> — Local deterministic mode active; external AI disabled by default.
             </li>
           </ul>
+          <a
+            href="/api/module-manifest"
+            target="_blank"
+            rel="noreferrer"
+            className="sci-btn-secondary inline-flex"
+          >
+            <FileCode className="h-3.5 w-3.5" /> Inspect OncoLab Module Manifest (JSON)
+          </a>
         </div>
       </div>
     </div>

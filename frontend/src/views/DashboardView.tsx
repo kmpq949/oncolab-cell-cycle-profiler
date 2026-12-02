@@ -83,9 +83,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     }
   };
 
-  const handleLoadExample = async (key: 'synthetic_96well' | 'synthetic_384well') => {
+  const handleLoadExample = async (key: 'synthetic_96well' | 'synthetic_384well' | 'synthetic_3d_organoids') => {
     setBusy(true);
-    setStatusMsg(`Loading ${key === 'synthetic_96well' ? '96-well' : '384-well'} synthetic Harmony fixture...`);
+    setStatusMsg(`Loading ${key} synthetic Harmony fixture...`);
     try {
       const res = await api.loadExample(key);
       await onLoadedExample(res);
@@ -103,7 +103,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       <div className="flex items-start gap-3 rounded-lg border border-amber-300/80 dark:border-amber-700/70 bg-amber-50/90 dark:bg-amber-950/30 p-3.5 text-xs text-amber-950 dark:text-amber-200">
         <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
         <div>
-          <span className="font-semibold">Research Use Only (RUO) — v0.2.0 Release:</span>{' '}
+          <span className="font-semibold">Research Use Only (RUO) — v0.3.0 Complete Release:</span>{' '}
           Designed for local-first in vitro oncology high-content microscopy analysis (Revvity/PerkinElmer Operetta Harmony TXT exports).
           All data remains strictly on local storage with zero external telemetry or cloud transmission.
         </div>
@@ -118,8 +118,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               Rapid Evaluation — Bundled Synthetic Harmony TXT Assays
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-              Load clearly labeled synthetic Harmony-style single-cell TXT exports (with metadata preamble, [Data] section,
-              DAPI/EdU/pH3/CC3 markers, nuclear morphology, and matching plate maps) to test the full import-to-pharmacology workflow.
+              Load clearly labeled synthetic Harmony-style single-cell TXT exports (2D 96-well, 2D 384-well, or 3D Patient-Derived Organoids with X/Y/Z spatial coordinates) to evaluate every workflow module immediately.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -129,7 +128,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               onClick={() => handleLoadExample('synthetic_96well')}
               className="sci-btn-primary"
             >
-              <Play className="h-3.5 w-3.5" /> Load 96-Well Synthetic Assay (~21.7k cells)
+              <Play className="h-3.5 w-3.5" /> 96-Well 2D Assay (~21.7k cells)
             </button>
             <button
               type="button"
@@ -137,7 +136,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               onClick={() => handleLoadExample('synthetic_384well')}
               className="sci-btn-secondary"
             >
-              <Play className="h-3.5 w-3.5" /> Load 384-Well Synthetic Assay (~39.9k cells)
+              <Play className="h-3.5 w-3.5" /> 384-Well 2D Assay (~39.9k cells)
+            </button>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => handleLoadExample('synthetic_3d_organoids')}
+              className="sci-btn-secondary"
+            >
+              <Play className="h-3.5 w-3.5" /> 3D Organoid PDO Assay (~5.3k cells)
             </button>
           </div>
         </div>

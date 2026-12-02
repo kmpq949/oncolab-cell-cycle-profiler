@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+}
+
+.sci-card {
+  @apply bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700/80 rounded-lg shadow-sm;
+}
+
+.sci-input {
+  @apply w-full rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-navy-800 px-2.5 py-1.5 text-sm text-slate-900 dark:text-slate-100 focus:border-teal-600 focus:outline-none focus:ring-1 focus:ring-teal-600;
+}
+
+.sci-btn-primary {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-teal-600 hover:bg-teal-700 disabled:opacity-50 px-3.5 py-1.5 text-sm font-medium text-white shadow-sm transition-colors;
+}
+
+.sci-btn-secondary {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-navy-800 hover:bg-slate-50 dark:hover:bg-navy-700 disabled:opacity-50 px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 transition-colors;
+}

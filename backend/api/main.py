@@ -106,6 +106,7 @@ from backend.reporting.exporter import (
 )
 from backend.reporting.figures import FIGURE_CATALOG, build_figure_data, render_publication_figure
 from backend.reporting.interpreter import generate_structured_interpretation, get_ai_policy_status
+from backend.reporting.pdf_report import export_pdf_scientific_report
 from backend.spatial_3d.engine import analyze_3d_organoids
 from backend.statistics.comparison import compare_runs_payload
 from backend.statistics.summaries import (
@@ -1389,6 +1390,19 @@ def api_export_html(run_id: str, denominator: str = Query(default="qc_passed")) 
     )
     export_html_report(out_path, run, ds, summaries)
     return FileResponse(str(out_path), filename=out_path.name, media_type="text/html")
+
+
+@app.get("/api/exports/runs/{run_id}/pdf-report")
+def api_export_pdf(run_id: str, denominator: str = Query(default="qc_passed")) -> FileResponse:
+    run, ds, _, summaries = _load_run_bundle(run_id, denominator=denominator)
+    pharm = run_pharmacology_analysis(summaries["wells"], endpoint="pct_s")
+    data_dir = get_data_dir()
+    out_path = validate_safe_path(
+        data_dir / "exports" / f"scientific_report_{run_id[:8]}_v{run['version_number']}.pdf",
+        allowed_root=data_dir,
+    )
+    export_pdf_scientific_report(out_path, run, ds, summaries, pharmacology_payload=pharm)
+    return FileResponse(str(out_path), filename=out_path.name, media_type="application/pdf")
 
 
 @app.get("/api/exports/runs/{run_id}/manifest")

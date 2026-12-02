@@ -68,7 +68,7 @@ def test_module_manifest_contract(api_client: TestClient) -> None:
     assert r.status_code == 200
     m = r.json()
     assert m["module_id"] == "oncolab.cell_cycle_apoptosis_profiler"
-    assert m["version"] == "0.3.0"
+    assert m["version"] == "0.3.1"
     assert m["security"]["external_telemetry"] is False
     assert m["security"]["external_ai_default"] is False
     assert m["capabilities"]["organoid_3d_spatial_profiler"] is True

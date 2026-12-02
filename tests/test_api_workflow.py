@@ -24,7 +24,7 @@ def api_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> TestClient:
 def test_security_rejects_non_localhost_origin(api_client: TestClient) -> None:
     r_ok = api_client.get("/api/health", headers={"Origin": "http://127.0.0.1:5173"})
     assert r_ok.status_code == 200
-    assert r_ok.json()["version"] == "0.3.0"
+    assert r_ok.json()["version"] == "0.3.1"
 
     r_bad = api_client.get("/api/health", headers={"Origin": "https://evil.example.com"})
     assert r_bad.status_code == 403
@@ -141,6 +141,7 @@ def test_full_import_to_export_and_reopen_workflow(api_client: TestClient) -> No
         f"/api/exports/runs/{run_id}/excel",
         f"/api/exports/runs/{run_id}/prism-csv?endpoint=pct_s",
         f"/api/exports/runs/{run_id}/html-report",
+        f"/api/exports/runs/{run_id}/pdf-report",
         f"/api/exports/runs/{run_id}/manifest",
         f"/api/exports/runs/{run_id}/gates-json",
         f"/api/projects/{project_id}/export",
@@ -148,6 +149,9 @@ def test_full_import_to_export_and_reopen_workflow(api_client: TestClient) -> No
         er = api_client.get(url)
         assert er.status_code == 200, f"Export failed for {url}: {er.text}"
         assert len(er.content) > 200
+        if url.endswith("/pdf-report"):
+            assert er.content.startswith(b"%PDF-"), "PDF report must start with %PDF- magic header"
+            assert len(er.content) > 10_000, f"PDF report unexpectedly small: {len(er.content)} bytes"
 
     # 11. Reopen project / runs persistence check
     assert any(p["id"] == project_id for p in api_client.get("/api/projects").json())

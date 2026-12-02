@@ -38,7 +38,7 @@
 | `msgpack` | `1.2.4` | Apache-2.0 |
 | `narwhals` | `2.30.0` | MIT |
 | `numpy` | `2.5.5` | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
-| `oncolab-cell-cycle-profiler` | `0.3.0` | See package metadata |
+| `oncolab-cell-cycle-profiler` | `0.3.1` | See package metadata |
 | `openpyxl` | `3.1.5` | MIT |
 | `opentelemetry-api` | `1.45.3` | Apache-2.0 |
 | `packageurl-python` | `0.17.6` | MIT |

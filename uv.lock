@@ -924,7 +924,7 @@ wheels = [
 
 [[package]]
 name = "oncolab-cell-cycle-profiler"
-version = "0.3.0"
+version = "0.3.1"
 source = { editable = "." }
 dependencies = [
     { name = "duckdb" },

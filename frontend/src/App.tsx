@@ -245,7 +245,7 @@ export const App: React.FC = () => {
               OncoLab Studio — Cell Cycle &amp; Apoptosis Profiler
             </div>
             <div className="text-[11px] text-slate-300">
-              v0.3.0 • Local-First High-Content Screening Analysis
+              v0.3.1 • Local-First High-Content Screening Analysis
             </div>
           </div>
           <span className="ml-2 px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[10px] font-semibold uppercase tracking-wider">

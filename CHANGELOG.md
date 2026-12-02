@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.1] — 2026-12-01 (Hardening — Native Multi-Page PDF Report, Experiment Folder Import, Clean Chunk Splitting & Real Chromium E2E Verification)
+
+### Added
+- **Native 4-Page Vector PDF Scientific Report** (`backend/reporting/pdf_report.py`, `GET /api/exports/runs/{run_id}/pdf-report`, `frontend/src/views/ExportAndHistoryView.tsx`):
+  - Generates a multi-page publication-ready vector PDF via Matplotlib `PdfPages` covering RUO notice, dataset/SHA-256 provenance, reference DNA calibration histogram + plate population summary (Page 1), treatment stacked cell-cycle distribution + apoptosis-vs-proliferation quadrant (Page 2), replicate-aware 4PL concentration-response curves + potency table (Page 3), and structured observations vs tentative interpretations + scientific limitations (Page 4).
+- **Experiment Folder Upload (`webkitdirectory`)** (`frontend/src/views/ImportMappingView.tsx`):
+  - Added direct experiment folder import filtering supported Harmony TXT/TSV/CSV/XLSX/Parquet files into batch multi-plate ingestion.
+- **Real Headless Chromium Playwright End-to-End Verification** (`tests/end_to_end/test_browser_e2e.py`):
+  - Drives all 11 views end-to-end against the live FastAPI server serving the built React production bundle (`127.0.0.1:8766`), asserting zero console errors, zero uncaught page errors, zero failed HTTP responses, and valid `%PDF-` report download.
+
+### Fixed & Hardened
+- **Pharmacology Table Guardrail on Failed/Single-Dose Series** (`frontend/src/views/PharmacologyView.tsx`):
+  - Guarded `relative_ec50_nM`, `ec50_ci95_low_uM`, and `ec50_ci95_high_uM` formatting with `typeof === 'number'` so single-dose control series (`< 4` positive concentrations) render cleanly as `N/A` / `—` without runtime exceptions (caught directly by the headless Chromium E2E suite).
+- **Vite Production Chunk Splitting** (`frontend/vite.config.ts`):
+  - Deterministic function-based `manualChunks` separating `vendor-plotly` (~4.67 MB), `vendor-ui` (~251 KB), and application bundle (~166 KB) with zero Rollup circular-chunk warnings.
+- **CI Hardening & Unit Tests** (`.github/workflows/ci.yml`, `tests/test_api_workflow.py`, `frontend/src/App.test.tsx`):
+  - Added `/pdf-report` magic-header/size API assertion, `scripts/` ruff linting, PyInstaller spec AST syntax check in CI, and expanded React dark-mode/navigation tests without `act(...)` warnings.
+
 ## [0.3.0] — 2026-12-01 (Phase 6 Complete — Exploratory Phenotyping, Calibrated ML, 3D Organoids, Interpretation & Standalone Packaging)
 
 ### Added

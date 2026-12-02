@@ -19,7 +19,9 @@ jobs:
       - name: Install Python 3.12 and dependencies
         run: uv sync --extra dev
       - name: Ruff lint check
-        run: uv run ruff check backend tests examples validation benchmarks
+        run: uv run ruff check backend tests examples validation benchmarks scripts
+      - name: Validate PyInstaller spec syntax
+        run: uv run python -c "import ast, pathlib; ast.parse(pathlib.Path('packaging/oncolab_profiler.spec').read_text(encoding='utf-8')); print('PyInstaller spec AST valid')"
       - name: Run pytest suite
         run: uv run pytest -v
       - name: Dependency audit (informational on Windows, strict on Linux)

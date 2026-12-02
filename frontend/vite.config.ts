@@ -16,5 +16,19 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
+    chunkSizeWarningLimit: 5500,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/plotly.js')) {
+            return 'vendor-plotly';
+          }
+          if (id.includes('node_modules')) {
+            return 'vendor-ui';
+          }
+          return undefined;
+        },
+      },
+    },
   },
 });

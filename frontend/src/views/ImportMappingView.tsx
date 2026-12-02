@@ -173,8 +173,12 @@ export const ImportMappingView: React.FC<ImportMappingViewProps> = ({
   };
 
   const handleBatchImport = async (files: FileList) => {
-    const fileArr = Array.from(files);
-    if (fileArr.length === 0) return;
+    const allowedExt = /\.(txt|tsv|csv|xlsx|xls|parquet)$/i;
+    const fileArr = Array.from(files).filter((f) => allowedExt.test(f.name));
+    if (fileArr.length === 0) {
+      setMsg('No supported Harmony TXT / CSV / TSV / XLSX / Parquet files found in selection.');
+      return;
+    }
     setBusy(true);
     setMsg(`Batch importing ${fileArr.length} plate file(s)...`);
     try {
@@ -237,11 +241,23 @@ export const ImportMappingView: React.FC<ImportMappingViewProps> = ({
               />
             </label>
             <label className="sci-btn-secondary cursor-pointer">
-              <Upload className="h-3.5 w-3.5" /> Batch Import Multiple Plates
+              <Upload className="h-3.5 w-3.5" /> Batch Multiple Plates
               <input
                 type="file"
                 multiple
                 accept=".txt,.tsv,.csv,.xlsx,.xls,.parquet"
+                className="hidden"
+                onChange={(e) => {
+                  if (e.target.files && e.target.files.length > 0) handleBatchImport(e.target.files);
+                }}
+              />
+            </label>
+            <label className="sci-btn-secondary cursor-pointer">
+              <Upload className="h-3.5 w-3.5" /> Import Experiment Folder
+              <input
+                type="file"
+                multiple
+                {...({ webkitdirectory: '', directory: '' } as any)}
                 className="hidden"
                 onChange={(e) => {
                   if (e.target.files && e.target.files.length > 0) handleBatchImport(e.target.files);

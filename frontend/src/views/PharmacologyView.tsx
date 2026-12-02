@@ -268,10 +268,10 @@ export const PharmacologyView: React.FC<PharmacologyViewProps> = ({
                     <td className="px-2.5 py-2 font-semibold">{f.compound}</td>
                     <td className="px-2.5 py-2">{f.direction || '—'}</td>
                     <td className="px-2.5 py-2 text-right font-mono">
-                      {f.fit_succeeded ? f.relative_ec50_nM.toFixed(1) : 'N/A'}
+                      {f.fit_succeeded && typeof f.relative_ec50_nM === 'number' ? f.relative_ec50_nM.toFixed(1) : 'N/A'}
                     </td>
                     <td className="px-2.5 py-2 text-right font-mono">
-                      {f.ec50_ci95_low_uM !== null && f.ec50_ci95_high_uM !== null
+                      {typeof f.ec50_ci95_low_uM === 'number' && typeof f.ec50_ci95_high_uM === 'number'
                         ? `[${f.ec50_ci95_low_uM.toExponential(2)}, ${f.ec50_ci95_high_uM.toExponential(2)}]`
                         : '—'}
                     </td>

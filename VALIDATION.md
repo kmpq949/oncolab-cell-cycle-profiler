@@ -71,16 +71,19 @@ Executed via `uv run python benchmarks/run_benchmarks.py` (Ubuntu 24.04 x64 Linu
 
 ---
 
-## 3. Automated Verification Summary (`v0.3.0`)
+## 3. Automated Verification Summary (`v0.3.1`)
 
-- **Python Linting (`ruff check`)**: Passing (0 issues).
-- **Python Automated Tests (`pytest`)**: **22/22 passing** across unit, scientific, Section 25 edge cases, Harmony 4.9/5.1 format variants, batch import, cross-run comparison, vector SVG/PDF/PNG/TIFF figure rendering, exploratory phenotyping (PCA/Diffusion/HDBSCAN/K-Means/resistance), calibrated supervised ML held-out group CV, 3D PDO Core-vs-Periphery & Z-depth attenuation profiling, read-only scientific interpretation, and OncoLab module manifest.
+- **Python Linting (`ruff check`)**: Passing across `backend`, `tests`, `examples`, `validation`, `benchmarks`, and `scripts` (0 issues).
+- **Python Automated Tests (`pytest`)**: **22/22 passing** across unit, scientific, Section 25 edge cases, Harmony 4.9/5.1 format variants, batch import, cross-run comparison, vector SVG/PDF/PNG/TIFF figure rendering, native 4-page vector PDF scientific report (`%PDF-` verified), exploratory phenotyping (PCA/Diffusion/HDBSCAN/K-Means/resistance), calibrated supervised ML held-out group CV, 3D PDO Core-vs-Periphery & Z-depth attenuation profiling, read-only scientific interpretation, and OncoLab module manifest.
 - **Python Vulnerability Audit (`pip-audit`)**: 0 known vulnerabilities (`pyarrow 23.0.1`, `matplotlib 3.11.2`, `pillow 13.0.0`).
+- **Frontend Runtime Audit (`npm audit --omit=dev`)**: 0 runtime vulnerabilities.
 - **Frontend TypeScript (`tsc --noEmit`)**: Passing (0 errors).
 - **Frontend ESLint**: Passing (0 errors, 0 warnings).
-- **Frontend Unit Tests (`vitest`)**: 2/2 passing.
-- **Frontend Production Build (`vite build`)**: Passing (zero external CDN dependencies).
-- **Live Server Smoke Test (`scripts/verify_live_launch.py`)**: Verified HTTP 200 on `/`, `/api/health` (`v0.3.0`), and `/api/import/load-example` bound to `127.0.0.1`.
+- **Frontend Unit Tests (`vitest`)**: 2/2 passing (zero React `act(...)` warnings).
+- **Frontend Production Build (`vite build`)**: Passing with clean chunk splitting (`index` 166.45 kB, `vendor-ui` 250.82 kB, `vendor-plotly` 4,673.80 kB; zero Rollup warnings; zero external CDN dependencies).
+- **Live Server Smoke Test (`scripts/verify_live_launch.py`)**: Verified HTTP 200 on `/`, `/api/health` (`v0.3.1`), and `/api/import/load-example` bound to `127.0.0.1`.
+- **Real Headless Chromium Playwright E2E (`tests/end_to_end/test_browser_e2e.py`)**: **11/11 browser workflow stages passing** against the live production build (Dashboard/RUO/dark mode → 96-well Harmony example & integrated DAPI validation → Plate Map Designer → Reference DNA Calibration → Biologically Constrained Classification → Plate Viewer & Well `A07` Palbociclib Inspector → Pharmacology 4PL Curves & Potency Table → Scientific Figures Studio → Exploratory Phenotyping → Read-Only Scientific Brief → Export Center & live 100,174-byte `%PDF-` report download) with **0 console errors, 0 uncaught page errors, and 0 failed HTTP requests**.
+- **Windows PyInstaller Spec AST Check**: `packaging/oncolab_profiler.spec` validated via Python AST parser.
 
 ---
 

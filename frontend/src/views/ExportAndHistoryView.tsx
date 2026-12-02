@@ -92,13 +92,24 @@ export const ExportAndHistoryView: React.FC<ExportAndHistoryViewProps> = ({
             </a>
 
             <a
+              href={`/api/exports/runs/${encodeURIComponent(activeRun.id)}/pdf-report?denominator=${encodeURIComponent(denominator)}`}
+              className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-teal-600 flex items-start gap-3 transition-colors"
+            >
+              <FileText className="h-5 w-5 text-red-600 shrink-0 mt-0.5" />
+              <div>
+                <div className="font-semibold text-navy-900 dark:text-white">Multi-Page Vector PDF Report (.pdf)</div>
+                <div className="text-slate-500">4-page publication PDF with DNA calibration, phase breakdown, 4PL curves, observations &amp; limitations.</div>
+              </div>
+            </a>
+
+            <a
               href={`/api/exports/runs/${encodeURIComponent(activeRun.id)}/html-report?denominator=${encodeURIComponent(denominator)}`}
               className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-teal-600 flex items-start gap-3 transition-colors"
             >
               <FileText className="h-5 w-5 text-orange-600 shrink-0 mt-0.5" />
               <div>
                 <div className="font-semibold text-navy-900 dark:text-white">Offline HTML Scientific Report (.html)</div>
-                <div className="text-slate-500">Self-contained printable HTML report (print to PDF cleanly from browser).</div>
+                <div className="text-slate-500">Self-contained printable HTML summary report with zero external links.</div>
               </div>
             </a>
 
@@ -197,7 +208,7 @@ export const ExportAndHistoryView: React.FC<ExportAndHistoryViewProps> = ({
 
         <div className="sci-card p-5 space-y-2.5 text-xs">
           <h3 className="text-sm font-semibold text-navy-900 dark:text-white flex items-center gap-2">
-            <Lock className="h-4 w-4 text-teal-600" /> OncoLab Studio Platform Integration &amp; Governance (v0.3.0)
+            <Lock className="h-4 w-4 text-teal-600" /> OncoLab Studio Platform Integration &amp; Governance (v0.3.1)
           </h3>
           <p className="text-slate-500">
             All Phase 1–6 scientific modules are active locally. This standalone module exposes a standardized platform contract for host integration:

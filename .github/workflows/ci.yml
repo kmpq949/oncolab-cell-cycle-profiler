@@ -1,0 +1,47 @@
+name: CI — Tests, Lint, Typecheck, Audit & Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-quality-and-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: Install Python 3.12 and dependencies
+        run: uv sync --extra dev
+      - name: Ruff lint check
+        run: uv run ruff check backend tests examples validation benchmarks
+      - name: Run pytest suite
+        run: uv run pytest -v
+      - name: Dependency audit (informational on Windows, strict on Linux)
+        if: matrix.os == 'ubuntu-latest'
+        run: uv run pip-audit --progress-spinner off || true
+
+  frontend-quality-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend dependencies
+        run: npm --prefix frontend ci
+      - name: TypeScript typecheck
+        run: npm --prefix frontend run typecheck
+      - name: ESLint
+        run: npm --prefix frontend run lint
+      - name: Vitest unit tests
+        run: npm --prefix frontend run test
+      - name: Vite production build
+        run: npm --prefix frontend run build

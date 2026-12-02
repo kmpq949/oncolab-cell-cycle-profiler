@@ -1,0 +1,97 @@
+well_id,cell_line,organoid_model,model_type,compound,concentration,concentration_unit,treatment_duration_h,time_point,biological_replicate,technical_replicate,condition,control_type,notes
+A01,MDA-MB-231,,2d_monolayer,DMSO,0.1,%,24,24h,Rep1,1,Vehicle,vehicle_dmso,Proliferating DMSO vehicle reference
+A02,MDA-MB-231,,2d_monolayer,DMSO,0.1,%,24,24h,Rep1,2,Vehicle,vehicle_dmso,Proliferating DMSO vehicle reference
+A03,MDA-MB-231,,2d_monolayer,DMSO,0.1,%,24,24h,Rep1,3,Vehicle,vehicle_dmso,Proliferating DMSO vehicle reference
+A04,MDA-MB-231,,2d_monolayer,DMSO,0.1,%,24,24h,Rep1,4,Vehicle,vehicle_dmso,Proliferating DMSO vehicle reference
+A05,MDA-MB-231,,2d_monolayer,No-EdU,0.0,nM,24,24h,Rep1,1,EdU-Negative Control,edu_negative,No EdU click-staining control
+A06,MDA-MB-231,,2d_monolayer,No-EdU,0.0,nM,24,24h,Rep1,2,EdU-Negative Control,edu_negative,No EdU click-staining control
+A07,MDA-MB-231,,2d_monolayer,Palbociclib,1000.0,nM,24,24h,Rep1,1,G1 Positive Control,g1_enrichment,CDK4/6i G1 arrest reference
+A08,MDA-MB-231,,2d_monolayer,Palbociclib,1000.0,nM,24,24h,Rep1,2,G1 Positive Control,g1_enrichment,CDK4/6i G1 arrest reference
+A09,MDA-MB-231,,2d_monolayer,Nocodazole,300.0,nM,24,24h,Rep1,1,Mitotic Control,mitotic_enrichment,Microtubule inhibitor mitotic arrest
+A10,MDA-MB-231,,2d_monolayer,Nocodazole,300.0,nM,24,24h,Rep1,2,Mitotic Control,mitotic_enrichment,Microtubule inhibitor mitotic arrest
+A11,MDA-MB-231,,2d_monolayer,Staurosporine,1000.0,nM,24,24h,Rep1,1,Apoptosis Control,apoptosis_positive,Strong CC3+ apoptosis control
+A12,MDA-MB-231,,2d_monolayer,Staurosporine,1000.0,nM,24,24h,Rep1,2,Apoptosis Control,apoptosis_positive,Strong CC3+ apoptosis control
+B01,MDA-MB-231,,2d_monolayer,Palbociclib,3.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=120 nM
+B02,MDA-MB-231,,2d_monolayer,Palbociclib,10.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=120 nM
+B03,MDA-MB-231,,2d_monolayer,Palbociclib,30.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=120 nM
+B04,MDA-MB-231,,2d_monolayer,Palbociclib,100.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=120 nM
+B05,MDA-MB-231,,2d_monolayer,Palbociclib,300.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=120 nM
+B06,MDA-MB-231,,2d_monolayer,Palbociclib,1000.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=120 nM
+B07,MDA-MB-231,,2d_monolayer,Palbociclib,3000.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=120 nM
+B08,MDA-MB-231,,2d_monolayer,Palbociclib,10000.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=120 nM
+B09,MDA-MB-231,,2d_monolayer,Hydroxyurea,2000.0,uM,24,24h,Rep1,1,Replication Stress,treatment,Induces S-phase / Intermediate DNA EdU-neg stress
+B10,MDA-MB-231,,2d_monolayer,Hydroxyurea,2000.0,uM,24,24h,Rep1,2,Replication Stress,treatment,Induces S-phase / Intermediate DNA EdU-neg stress
+B11,MDA-MB-231,,2d_monolayer,Hydroxyurea,2000.0,uM,24,24h,Rep1,3,Replication Stress,treatment,Induces S-phase / Intermediate DNA EdU-neg stress
+B12,MDA-MB-231,,2d_monolayer,Hydroxyurea,2000.0,uM,24,24h,Rep1,4,Replication Stress,treatment,Induces S-phase / Intermediate DNA EdU-neg stress
+C01,MDA-MB-231,,2d_monolayer,Palbociclib,3.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=120 nM
+C02,MDA-MB-231,,2d_monolayer,Palbociclib,10.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=120 nM
+C03,MDA-MB-231,,2d_monolayer,Palbociclib,30.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=120 nM
+C04,MDA-MB-231,,2d_monolayer,Palbociclib,100.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=120 nM
+C05,MDA-MB-231,,2d_monolayer,Palbociclib,300.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=120 nM
+C06,MDA-MB-231,,2d_monolayer,Palbociclib,1000.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=120 nM
+C07,MDA-MB-231,,2d_monolayer,Palbociclib,3000.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=120 nM
+C08,MDA-MB-231,,2d_monolayer,Palbociclib,10000.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=120 nM
+C09,MDA-MB-231,,2d_monolayer,Hydroxyurea,2000.0,uM,24,24h,Rep2,1,Replication Stress,treatment,Induces S-phase / Intermediate DNA EdU-neg stress
+C10,MDA-MB-231,,2d_monolayer,Hydroxyurea,2000.0,uM,24,24h,Rep2,2,Replication Stress,treatment,Induces S-phase / Intermediate DNA EdU-neg stress
+C11,MDA-MB-231,,2d_monolayer,Hydroxyurea,2000.0,uM,24,24h,Rep2,3,Replication Stress,treatment,Induces S-phase / Intermediate DNA EdU-neg stress
+C12,MDA-MB-231,,2d_monolayer,Hydroxyurea,2000.0,uM,24,24h,Rep2,4,Replication Stress,treatment,Induces S-phase / Intermediate DNA EdU-neg stress
+D01,MDA-MB-231,,2d_monolayer,RO-3306,3.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=1500 nM (1.5 uM)
+D02,MDA-MB-231,,2d_monolayer,RO-3306,10.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=1500 nM (1.5 uM)
+D03,MDA-MB-231,,2d_monolayer,RO-3306,30.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=1500 nM (1.5 uM)
+D04,MDA-MB-231,,2d_monolayer,RO-3306,100.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=1500 nM (1.5 uM)
+D05,MDA-MB-231,,2d_monolayer,RO-3306,300.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=1500 nM (1.5 uM)
+D06,MDA-MB-231,,2d_monolayer,RO-3306,1000.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=1500 nM (1.5 uM)
+D07,MDA-MB-231,,2d_monolayer,RO-3306,3000.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=1500 nM (1.5 uM)
+D08,MDA-MB-231,,2d_monolayer,RO-3306,10000.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=1500 nM (1.5 uM)
+D09,MDA-MB-231,,2d_monolayer,DMSO,0.1,%,24,24h,Rep1,1,Vehicle,vehicle_dmso,Interior DMSO vehicle control
+D10,MDA-MB-231,,2d_monolayer,DMSO,0.1,%,24,24h,Rep1,2,Vehicle,vehicle_dmso,Interior DMSO vehicle control
+D11,MDA-MB-231,,2d_monolayer,DMSO,0.1,%,24,24h,Rep1,3,Vehicle,vehicle_dmso,Interior DMSO vehicle control
+D12,MDA-MB-231,,2d_monolayer,DMSO,0.1,%,24,24h,Rep1,4,Vehicle,vehicle_dmso,Interior DMSO vehicle control
+E01,MDA-MB-231,,2d_monolayer,RO-3306,3.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=1500 nM (1.5 uM)
+E02,MDA-MB-231,,2d_monolayer,RO-3306,10.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=1500 nM (1.5 uM)
+E03,MDA-MB-231,,2d_monolayer,RO-3306,30.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=1500 nM (1.5 uM)
+E04,MDA-MB-231,,2d_monolayer,RO-3306,100.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=1500 nM (1.5 uM)
+E05,MDA-MB-231,,2d_monolayer,RO-3306,300.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=1500 nM (1.5 uM)
+E06,MDA-MB-231,,2d_monolayer,RO-3306,1000.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=1500 nM (1.5 uM)
+E07,MDA-MB-231,,2d_monolayer,RO-3306,3000.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=1500 nM (1.5 uM)
+E08,MDA-MB-231,,2d_monolayer,RO-3306,10000.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=1500 nM (1.5 uM)
+E09,MDA-MB-231,,2d_monolayer,DMSO,0.1,%,24,24h,Rep2,1,Vehicle,vehicle_dmso,Interior DMSO vehicle control
+E10,MDA-MB-231,,2d_monolayer,DMSO,0.1,%,24,24h,Rep2,2,Vehicle,vehicle_dmso,Interior DMSO vehicle control
+E11,MDA-MB-231,,2d_monolayer,DMSO,0.1,%,24,24h,Rep2,3,Vehicle,vehicle_dmso,Interior DMSO vehicle control
+E12,MDA-MB-231,,2d_monolayer,DMSO,0.1,%,24,24h,Rep2,4,Vehicle,vehicle_dmso,Interior DMSO vehicle control
+F01,MDA-MB-231,,2d_monolayer,Nocodazole,3.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=45 nM
+F02,MDA-MB-231,,2d_monolayer,Nocodazole,10.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=45 nM
+F03,MDA-MB-231,,2d_monolayer,Nocodazole,30.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=45 nM
+F04,MDA-MB-231,,2d_monolayer,Nocodazole,100.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=45 nM
+F05,MDA-MB-231,,2d_monolayer,Nocodazole,300.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=45 nM
+F06,MDA-MB-231,,2d_monolayer,Nocodazole,1000.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=45 nM
+F07,MDA-MB-231,,2d_monolayer,Nocodazole,3000.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=45 nM
+F08,MDA-MB-231,,2d_monolayer,Nocodazole,10000.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True EC50=45 nM
+F09,MDA-MB-231,,2d_monolayer,Camptothecin,500.0,nM,24,24h,Rep1,1,DNA Damage,treatment,Topo-I inhibitor
+F10,MDA-MB-231,,2d_monolayer,Camptothecin,500.0,nM,24,24h,Rep1,2,DNA Damage,treatment,Topo-I inhibitor
+F11,MDA-MB-231,,2d_monolayer,Camptothecin,500.0,nM,24,24h,Rep1,3,DNA Damage,treatment,Topo-I inhibitor
+F12,MDA-MB-231,,2d_monolayer,Camptothecin,500.0,nM,24,24h,Rep1,4,DNA Damage,treatment,Topo-I inhibitor
+G01,MDA-MB-231,,2d_monolayer,Nocodazole,3.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=45 nM
+G02,MDA-MB-231,,2d_monolayer,Nocodazole,10.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=45 nM
+G03,MDA-MB-231,,2d_monolayer,Nocodazole,30.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=45 nM
+G04,MDA-MB-231,,2d_monolayer,Nocodazole,100.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=45 nM
+G05,MDA-MB-231,,2d_monolayer,Nocodazole,300.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=45 nM
+G06,MDA-MB-231,,2d_monolayer,Nocodazole,1000.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=45 nM
+G07,MDA-MB-231,,2d_monolayer,Nocodazole,3000.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=45 nM
+G08,MDA-MB-231,,2d_monolayer,Nocodazole,10000.0,nM,24,24h,Rep2,1,Dose-Response,treatment,True EC50=45 nM
+G09,MDA-MB-231,,2d_monolayer,Camptothecin,500.0,nM,24,24h,Rep2,1,DNA Damage,treatment,Topo-I inhibitor
+G10,MDA-MB-231,,2d_monolayer,Camptothecin,500.0,nM,24,24h,Rep2,2,DNA Damage,treatment,Topo-I inhibitor
+G11,MDA-MB-231,,2d_monolayer,Camptothecin,500.0,nM,24,24h,Rep2,3,DNA Damage,treatment,Topo-I inhibitor
+G12,MDA-MB-231,,2d_monolayer,Camptothecin,500.0,nM,24,24h,Rep2,4,DNA Damage,treatment,Topo-I inhibitor
+H01,MDA-MB-231,,2d_monolayer,Staurosporine,3.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True Apoptosis EC50=80 nM
+H02,MDA-MB-231,,2d_monolayer,Staurosporine,10.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True Apoptosis EC50=80 nM
+H03,MDA-MB-231,,2d_monolayer,Staurosporine,30.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True Apoptosis EC50=80 nM
+H04,MDA-MB-231,,2d_monolayer,Staurosporine,100.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True Apoptosis EC50=80 nM
+H05,MDA-MB-231,,2d_monolayer,Staurosporine,300.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True Apoptosis EC50=80 nM
+H06,MDA-MB-231,,2d_monolayer,Staurosporine,1000.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True Apoptosis EC50=80 nM
+H07,MDA-MB-231,,2d_monolayer,Staurosporine,3000.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True Apoptosis EC50=80 nM
+H08,MDA-MB-231,,2d_monolayer,Staurosporine,10000.0,nM,24,24h,Rep1,1,Dose-Response,treatment,True Apoptosis EC50=80 nM
+H09,MDA-MB-231,,2d_monolayer,Untreated,0.0,nM,24,24h,Rep1,1,Untreated,untreated,Untreated baseline
+H10,MDA-MB-231,,2d_monolayer,Untreated,0.0,nM,24,24h,Rep1,2,Untreated,untreated,Untreated baseline
+H11,MDA-MB-231,,2d_monolayer,Untreated,0.0,nM,24,24h,Rep1,3,Untreated,untreated,Untreated baseline
+H12,MDA-MB-231,,2d_monolayer,Untreated,0.0,nM,24,24h,Rep1,4,Untreated,untreated,Untreated baseline

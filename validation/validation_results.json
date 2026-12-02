@@ -1,0 +1,354 @@
+{
+  "synthetic_96well": {
+    "fixture": "synthetic_96well",
+    "plate_format": 96,
+    "total_cells": 21703,
+    "qc_accuracy": 0.9979,
+    "dna_g1_peak_estimated": 1205461.9808,
+    "dna_g1_peak_true": 1200000.0,
+    "dna_g1_rel_error_pct": 0.455,
+    "dna_g2_g1_ratio": 1.9226,
+    "dna_g2_ratio_abs_error": 0.0774,
+    "phase_accuracy": 0.9903,
+    "phase_macro_f1": 0.9715,
+    "phase_weighted_f1": 0.9918,
+    "apoptosis_accuracy": 1.0,
+    "apoptosis_f1": 1.0,
+    "population_pct_abs_errors": {
+      "G0/G1": 0.081,
+      "S": 0.0,
+      "G2": 0.504,
+      "M": 0.0,
+      "Sub-G1": 0.385,
+      "Polyploid": 0.0
+    },
+    "per_phase_metrics": {
+      "G0/G1": {
+        "precision": 0.9982,
+        "recall": 1.0,
+        "f1": 0.9991,
+        "support": 9392
+      },
+      "S": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4485
+      },
+      "G2": {
+        "precision": 0.9722,
+        "recall": 1.0,
+        "f1": 0.9859,
+        "support": 3710
+      },
+      "M": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1394
+      },
+      "Sub-G1": {
+        "precision": 1.0,
+        "recall": 0.9202,
+        "f1": 0.9584,
+        "support": 1015
+      },
+      "Polyploid": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 545
+      },
+      "Intermediate_DNA_EdU_Neg": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571,
+        "support": 492
+      }
+    },
+    "confusion_matrix_labels": [
+      "G0/G1",
+      "S",
+      "G2",
+      "M",
+      "Sub-G1",
+      "Polyploid",
+      "Intermediate_DNA_EdU_Neg"
+    ],
+    "confusion_matrix": [
+      [
+        9392,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        4485,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3710,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1394,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        934,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        545,
+        0
+      ],
+      [
+        17,
+        0,
+        106,
+        0,
+        0,
+        0,
+        369
+      ]
+    ],
+    "pharmacology_ec50_recovery": [
+      {
+        "compound": "Palbociclib",
+        "endpoint": "pct_s",
+        "true_ec50_nM": 120.0,
+        "estimated_ec50_nM": 122.258,
+        "fold_ratio": 1.019,
+        "r_squared": 0.9697
+      },
+      {
+        "compound": "RO-3306",
+        "endpoint": "pct_g2",
+        "true_ec50_nM": 1500.0,
+        "estimated_ec50_nM": 1233.803,
+        "fold_ratio": 0.823,
+        "r_squared": 0.9834
+      },
+      {
+        "compound": "Nocodazole",
+        "endpoint": "pct_m",
+        "true_ec50_nM": 45.0,
+        "estimated_ec50_nM": 41.705,
+        "fold_ratio": 0.927,
+        "r_squared": 0.9793
+      },
+      {
+        "compound": "Staurosporine",
+        "endpoint": "pct_apoptotic",
+        "true_ec50_nM": 80.0,
+        "estimated_ec50_nM": 85.35,
+        "fold_ratio": 1.067,
+        "r_squared": 0.9939
+      }
+    ]
+  },
+  "synthetic_384well": {
+    "fixture": "synthetic_384well",
+    "plate_format": 384,
+    "total_cells": 39912,
+    "qc_accuracy": 0.9996,
+    "dna_g1_peak_estimated": 1160246.1614,
+    "dna_g1_peak_true": 1150000.0,
+    "dna_g1_rel_error_pct": 0.891,
+    "dna_g2_g1_ratio": 1.8999,
+    "dna_g2_ratio_abs_error": 0.1001,
+    "phase_accuracy": 0.9898,
+    "phase_macro_f1": 0.965,
+    "phase_weighted_f1": 0.9927,
+    "apoptosis_accuracy": 1.0,
+    "apoptosis_f1": 1.0,
+    "population_pct_abs_errors": {
+      "G0/G1": 0.124,
+      "S": 0.0,
+      "G2": 0.209,
+      "M": 0.0,
+      "Sub-G1": 0.688,
+      "Polyploid": 0.0
+    },
+    "per_phase_metrics": {
+      "G0/G1": {
+        "precision": 0.9972,
+        "recall": 1.0,
+        "f1": 0.9986,
+        "support": 17232
+      },
+      "S": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7841
+      },
+      "G2": {
+        "precision": 0.9886,
+        "recall": 1.0,
+        "f1": 0.9943,
+        "support": 7010
+      },
+      "M": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2859
+      },
+      "Sub-G1": {
+        "precision": 1.0,
+        "recall": 0.8874,
+        "f1": 0.9403,
+        "support": 2371
+      },
+      "Polyploid": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1062
+      },
+      "Intermediate_DNA_EdU_Neg": {
+        "precision": 1.0,
+        "recall": 0.6979,
+        "f1": 0.8221,
+        "support": 427
+      }
+    },
+    "confusion_matrix_labels": [
+      "G0/G1",
+      "S",
+      "G2",
+      "M",
+      "Sub-G1",
+      "Polyploid",
+      "Intermediate_DNA_EdU_Neg"
+    ],
+    "confusion_matrix": [
+      [
+        17232,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        7841,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        7010,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2859,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2104,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1062,
+        0
+      ],
+      [
+        48,
+        0,
+        81,
+        0,
+        0,
+        0,
+        298
+      ]
+    ],
+    "pharmacology_ec50_recovery": [
+      {
+        "compound": "Palbociclib",
+        "endpoint": "pct_s",
+        "true_ec50_nM": 120.0,
+        "estimated_ec50_nM": 129.299,
+        "fold_ratio": 1.077,
+        "r_squared": 0.928
+      },
+      {
+        "compound": "RO-3306",
+        "endpoint": "pct_g2",
+        "true_ec50_nM": 1500.0,
+        "estimated_ec50_nM": 1550.541,
+        "fold_ratio": 1.034,
+        "r_squared": 0.9785
+      },
+      {
+        "compound": "Nocodazole",
+        "endpoint": "pct_m",
+        "true_ec50_nM": 45.0,
+        "estimated_ec50_nM": 42.733,
+        "fold_ratio": 0.95,
+        "r_squared": 0.9292
+      },
+      {
+        "compound": "Staurosporine",
+        "endpoint": "pct_apoptotic",
+        "true_ec50_nM": 80.0,
+        "estimated_ec50_nM": 79.367,
+        "fold_ratio": 0.992,
+        "r_squared": 0.9797
+      }
+    ]
+  }
+}

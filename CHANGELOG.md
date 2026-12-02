@@ -1,0 +1,17 @@
+# Changelog
+
+## [0.1.0] — 2026-12-01 (Research Evaluation Release)
+
+### Added
+- **Core Platform**: Local-first FastAPI + Polars + DuckDB + PyArrow + SciPy + Scikit-learn backend paired with React 18 + TypeScript + Tailwind + bundled Plotly.js WebGL + TanStack Virtual frontend.
+- **Native Harmony TXT Import Engine**: Automatic encoding/EOL/delimiter detection, metadata preamble extraction, `[Data]` section recognition, object vs well-level detection, configurable header/data-start overrides, scientific notation & NaN/invalid-numeric tracking without row dropping, duplicate detection, and chunked Parquet streaming.
+- **Interactive Marker Mapping**: Auto-suggestions for Harmony naming patterns, strict integrated-DAPI DNA-content rules, pixel-unit reconstruction guardrails, 3D MIP warnings, and reusable mapping templates.
+- **Plate Management & Visual Designer**: 96-well and 384-well interactive designer (click, drag, Shift-rect, Ctrl-multi, row/col headers, copy/paste, fill), CSV/Excel import & export, and pre-analysis validation.
+- **Non-Destructive Single-Cell QC**: Preserves every record with `_qc_passed` and `_qc_reason`, detects missing/invalid/saturated/doublet/fragment/morphology anomalies, low-cell wells, outlier fields, and edge-effect ratios.
+- **Reference-Well DNA Calibration**: KDE mode detection + 1/2/3-component GMM on designated reference wells (G1 = 1.0), manual peak override, and unimodal/unresolved warnings.
+- **Marker Thresholds & FlowJo-Style Gating Studio**: 6 thresholding methods (manual, negative-control percentile, MAD, Otsu, GMM, supervised controls), consistent `linear`/`log10`/`arcsinh` transforms, WebGL scatterplots + 2D density contours, full-dataset gate stats (range/rect/polygon/boolean), undo/redo, gate templates, and advisory local AI Gate Quality Audit.
+- **Biologically Constrained Classification**: Independent Cell-Cycle Phase and Apoptosis (CC3+) outputs, optional Early/Mid/Late S subdivisions, explicit `Intermediate_DNA_EdU_Neg`, `Marker_Conflict`, `Sub-G1`, `Polyploid`, `Ambiguous`, and `QC_Failed` classes with per-cell reasons.
+- **Plate Viewer & Population Summaries**: Interactive 96/384-well heatmaps (21 endpoints + stacked phase view), clickable well inspector, explicit denominator selection, treatment summaries, and structured observations.
+- **Pharmacology Engine**: Replicate-aware 3PL/4PL dose-response fitting with relative EC50/IC50, 95% CIs, absolute potency guardrail, Emax, Hill slope, AUC, residuals, and T0-gated GI50 notice.
+- **Reporting & Reproducibility**: Single-cell CSV/Parquet, well CSV, 13-sheet XlsxWriter Excel report, GraphPad Prism CSV, offline HTML report, reproducible JSON manifest, and project ZIP export.
+- **Validation & Benchmarks**: Bundled synthetic 96-well and 384-well Harmony fixtures, ground-truth validation suite, and 100k/1M/5M real benchmarks.

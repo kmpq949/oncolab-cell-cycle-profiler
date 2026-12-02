@@ -1,0 +1,32 @@
+[
+  {
+    "cells": 100000,
+    "txt_size_mb": 11.82,
+    "parquet_size_mb": 6.98,
+    "import_duration_s": 2.2,
+    "classify_and_write_duration_s": 1.437,
+    "duckdb_well_summary_latency_ms": 92.47,
+    "wells_aggregated": 384,
+    "peak_rss_mb": 460.4
+  },
+  {
+    "cells": 1000000,
+    "txt_size_mb": 119.17,
+    "parquet_size_mb": 64.71,
+    "import_duration_s": 22.183,
+    "classify_and_write_duration_s": 5.752,
+    "duckdb_well_summary_latency_ms": 294.59,
+    "wells_aggregated": 384,
+    "peak_rss_mb": 931.4
+  },
+  {
+    "cells": 5000000,
+    "txt_size_mb": 600.06,
+    "parquet_size_mb": 320.3,
+    "import_duration_s": 99.08,
+    "classify_and_write_duration_s": 28.512,
+    "duckdb_well_summary_latency_ms": 1374.13,
+    "wells_aggregated": 384,
+    "peak_rss_mb": 2312.8
+  }
+]

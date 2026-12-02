@@ -246,10 +246,90 @@ export const api = {
     model: '4pl' | '3pl';
     direction: 'auto' | 'decreasing' | 'increasing';
     absolute_threshold?: number | null;
+    t0_wells?: string[];
+    t0_baseline_override?: number | null;
   }) =>
     apiFetch<any>('/api/pharmacology/fit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     }),
+
+  // Batch Multi-Plate Import
+  commitBatchImport: (
+    files: File[],
+    params: { project_id: string; experiment_id: string; plate_format?: number; coordinate_base?: number }
+  ) => {
+    const fd = new FormData();
+    files.forEach((f) => fd.append('files', f));
+    fd.append('project_id', params.project_id);
+    fd.append('experiment_id', params.experiment_id);
+    if (params.plate_format !== undefined) fd.append('plate_format', String(params.plate_format));
+    if (params.coordinate_base !== undefined) fd.append('coordinate_base', String(params.coordinate_base));
+    return apiFetch<{ imported_count: number; error_count: number; datasets: Dataset[]; errors: any[] }>(
+      '/api/import/commit-batch',
+      { method: 'POST', body: fd }
+    );
+  },
+
+  // Multi-Plate & Cross-Version Comparison
+  compareRuns: (payload: { run_ids: string[]; endpoint: string; denominator: string }) =>
+    apiFetch<any>('/api/analysis/compare-runs', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+
+  // Scientific Figures Studio & Native Vector/High-DPI Export
+  getFigureData: (payload: {
+    run_id: string;
+    figure_type: string;
+    denominator: string;
+    endpoint?: string;
+    marker?: string;
+    max_groups?: number;
+  }) =>
+    apiFetch<any>('/api/analysis/figures/data', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+
+  downloadPublicationFigure: async (payload: {
+    run_id: string;
+    figure_type: string;
+    denominator: string;
+    endpoint?: string;
+    marker?: string;
+    format: 'svg' | 'pdf' | 'png' | 'tiff';
+    width_in: number;
+    height_in: number;
+    dpi: number;
+    title_override?: string | null;
+    x_label_override?: string | null;
+    y_label_override?: string | null;
+    font_size: number;
+    show_error_bars: boolean;
+    show_legend: boolean;
+    background: string;
+    color_overrides?: Record<string, string>;
+  }) => {
+    const res = await fetch('/api/exports/figures/render', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      throw new Error(await res.text());
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `oncolab_${payload.figure_type}_${payload.run_id.slice(0, 8)}.${payload.format}`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  },
 };

@@ -215,6 +215,48 @@ class PharmacologyRequest(BaseModel):
     cell_lines: list[str] = Field(default_factory=list)
     absolute_threshold: float | None = None
     t0_wells: list[str] = Field(default_factory=list)
+    t0_baseline_override: float | None = None
+
+
+class CompareRunsRequest(BaseModel):
+    run_ids: list[str] = Field(..., min_length=2)
+    endpoint: str = "pct_s"
+    denominator: Literal["all_detected", "qc_passed", "non_apoptotic", "classifiable"] = "qc_passed"
+
+
+class FigureDataRequest(BaseModel):
+    run_id: str
+    figure_type: Literal[
+        "overlaid_dna_histogram",
+        "stacked_cell_cycle",
+        "grouped_phase_bars",
+        "redistribution_waterfall",
+        "marker_distributions",
+        "apoptosis_vs_proliferation",
+        "potency_vs_emax",
+        "phenotype_heatmap",
+        "time_course",
+    ]
+    denominator: Literal["all_detected", "qc_passed", "non_apoptotic", "classifiable"] = "qc_passed"
+    endpoint: str = "pct_s"
+    marker: Literal["edu", "ph3", "cc3", "dna"] = "edu"
+    max_groups: int = 12
+    selected_compounds: list[str] = Field(default_factory=list)
+
+
+class FigureExportRequest(FigureDataRequest):
+    format: Literal["svg", "pdf", "png", "tiff"] = "svg"
+    width_in: float = 8.5
+    height_in: float = 5.2
+    dpi: int = 300
+    title_override: str | None = None
+    x_label_override: str | None = None
+    y_label_override: str | None = None
+    font_size: int = 10
+    show_error_bars: bool = True
+    show_legend: bool = True
+    background: str = "white"
+    color_overrides: dict[str, str] = Field(default_factory=dict)
 
 
 class GateTemplateCreate(BaseModel):

@@ -11,13 +11,16 @@
 | `charset-normalizer` | `3.5.3` | MIT |
 | `click` | `8.5.1` | BSD-3-Clause |
 | `cloudpickle` | `3.1.3` | BSD-3-Clause |
+| `contourpy` | `1.4.0` | BSD-3-Clause |
 | `coverage` | `7.18.0` | Apache-2.0 |
+| `cycler` | `0.12.1` | Copyright (c) 2015, matplotlib project All rights reserved.  Redistribution and use in sou |
 | `cyclonedx-python-lib` | `11.14.0` | Apache-2.0 |
 | `defusedxml` | `0.7.1` | PSFL |
 | `duckdb` | `1.5.6` | See package metadata |
 | `et_xmlfile` | `2.0.0` | MIT |
 | `fastapi` | `0.165.0` | MIT |
 | `filelock` | `4.3.2` | MIT |
+| `fonttools` | `4.69.1` | MIT |
 | `formulaic` | `1.2.2` | MIT |
 | `h11` | `0.16.0` | MIT |
 | `httpcore` | `1.0.9` | BSD-3-Clause |
@@ -27,19 +30,22 @@
 | `iniconfig` | `2.3.1` | MIT |
 | `interface_meta` | `2.0.1` | MIT |
 | `joblib` | `1.6.0` | BSD-3-Clause |
+| `kiwisolver` | `1.5.1` | =========================  The Kiwi licensing terms ========================= Kiwi is lice |
 | `license-expression` | `30.4.4` | Apache-2.0 |
 | `markdown-it-py` | `4.3.0` | See package metadata |
+| `matplotlib` | `3.11.2` | License agreement for matplotlib versions 1.3.0 and later  =============================== |
 | `mdurl` | `0.1.2` | See package metadata |
 | `msgpack` | `1.2.4` | Apache-2.0 |
 | `narwhals` | `2.30.0` | MIT |
 | `numpy` | `2.5.5` | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
-| `oncolab-cell-cycle-profiler` | `0.1.0` | See package metadata |
+| `oncolab-cell-cycle-profiler` | `0.2.0` | See package metadata |
 | `openpyxl` | `3.1.5` | MIT |
 | `opentelemetry-api` | `1.45.3` | Apache-2.0 |
 | `packageurl-python` | `0.17.6` | MIT |
 | `packaging` | `26.4` | Apache-2.0 OR BSD-2-Clause |
 | `pandas` | `3.1.2` | BSD-3-Clause |
 | `patsy` | `1.0.3` | 2-clause BSD |
+| `pillow` | `13.0.0` | MIT-CMU |
 | `pip` | `26.3` | MIT |
 | `pip-requirements-parser` | `32.0.1` | MIT |
 | `pip_api` | `0.0.35` | Apache License                         Version 2.0, January 2004                      http |

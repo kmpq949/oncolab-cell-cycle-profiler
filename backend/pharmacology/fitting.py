@@ -179,12 +179,49 @@ def fit_dose_response_series(
     emax_fitted = bottom if fit_dir == "decreasing" else top
     max_obs_effect = high_mean if fit_dir == "increasing" else low_mean - high_mean
 
-    # GI50 guardrail notice
-    gi50_note = (
-        "Time-Zero (T0) measurements provided."
-        if t0_mean is not None
-        else "GI50/GR50 not computed: requires explicit Time-Zero (T0) baseline measurements (never computed from endpoint DMSO normalization alone)."
-    )
+    # Genuine Time-Zero (T0) GI50 / Gmax and GR50 / GRmax computation (Hafner et al., Nature Methods 2016)
+    # Strictly computed ONLY when t0_mean AND vehicle_mean > t0_mean are supplied!
+    gi50_uM: float | None = None
+    gmax_val: float | None = None
+    gr50_uM: float | None = None
+    grmax_val: float | None = None
+    if t0_mean is not None and vehicle_mean is not None:
+        if t0_mean <= 0 or vehicle_mean <= t0_mean * 1.05:
+            gi50_note = (
+                f"T0 ({t0_mean:.1f}) and Vehicle ({vehicle_mean:.1f}) provided, but net vehicle growth "
+                "was insufficient (Vehicle <= 1.05× T0) to compute reliable GI50/GR50."
+            )
+            warnings.append(gi50_note)
+        else:
+            # Compute GI(c) in [-100, 100] and GR(c) in [-1, 1] per well observation
+            gi_vals = np.where(
+                y >= t0_mean,
+                100.0 * (y - t0_mean) / (vehicle_mean - t0_mean),
+                100.0 * (y - t0_mean) / t0_mean,
+            )
+            log2_veh_ratio = math.log2(vehicle_mean / t0_mean)
+            gr_vals = np.power(2.0, np.log2(np.maximum(y, 1e-6) / t0_mean) / log2_veh_ratio) - 1.0
+            gmax_val = float(np.mean(gi_vals[c == unique_c[-1]]))
+            grmax_val = float(np.mean(gr_vals[c == unique_c[-1]]))
+
+            # Fit decreasing 4PL to GI(c) to find GI50 (GI = 50) if crossed
+            if float(np.min(gi_vals)) <= 50.0 <= float(np.max(gi_vals)):
+                gi_fit = fit_dose_response_series(c, gi_vals, model="4pl", direction="decreasing", absolute_threshold=50.0)
+                gi50_uM = gi_fit.get("absolute_potency_uM")
+            # Fit decreasing 4PL to GR(c) to find GR50 (GR = 0.5) if crossed
+            if float(np.min(gr_vals)) <= 0.5 <= float(np.max(gr_vals)):
+                gr_fit = fit_dose_response_series(c, gr_vals, model="4pl", direction="decreasing", absolute_threshold=0.5)
+                gr50_uM = gr_fit.get("absolute_potency_uM")
+
+            gi50_note = (
+                f"Computed with Time-Zero T0={t0_mean:.1f} & Vehicle={vehicle_mean:.1f} "
+                f"(GRmax={grmax_val:.3f}, Gmax={gmax_val:.1f}%)."
+            )
+    else:
+        gi50_note = (
+            "GI50/GR50 not computed: requires explicit Time-Zero (T0) baseline measurements "
+            "(never computed from endpoint DMSO normalization alone)."
+        )
 
     return {
         "fit_succeeded": bool(res.success),
@@ -200,6 +237,10 @@ def fit_dose_response_series(
         "absolute_threshold": absolute_threshold,
         "absolute_threshold_reached": abs_threshold_reached,
         "absolute_potency_uM": round(abs_potency_uM, 6) if abs_potency_uM is not None else None,
+        "gi50_uM": round(gi50_uM, 6) if gi50_uM is not None else None,
+        "gmax_pct": round(gmax_val, 2) if gmax_val is not None else None,
+        "gr50_uM": round(gr50_uM, 6) if gr50_uM is not None else None,
+        "grmax": round(grmax_val, 3) if grmax_val is not None else None,
         "bottom": round(bottom, 3),
         "top": round(top, 3),
         "emax_fitted": round(emax_fitted, 3),
@@ -235,16 +276,21 @@ def run_pharmacology_analysis(
     cell_lines: list[str] | None = None,
     absolute_threshold: float | None = None,
     t0_wells: list[str] | None = None,
+    t0_baseline_override: float | None = None,
 ) -> dict[str, Any]:
     """Fit dose-response curves per (cell_line, compound) using well replicates."""
-    # Optional T0 mean
+    # Optional T0 mean (either from on-plate T0 wells or explicit separate T0 plate baseline)
     t0_set = {w.strip().upper() for w in (t0_wells or [])}
     t0_vals = [
         float(w[endpoint])
         for w in well_summaries
         if w["well_id"] in t0_set and w.get(endpoint) is not None
     ]
-    t0_mean = float(np.mean(t0_vals)) if t0_vals else None
+    t0_mean = (
+        float(t0_baseline_override)
+        if t0_baseline_override is not None and t0_baseline_override > 0
+        else (float(np.mean(t0_vals)) if t0_vals else None)
+    )
 
     # Vehicle means per cell line
     veh_by_line: dict[str, list[float]] = {}

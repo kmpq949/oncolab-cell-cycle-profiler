@@ -33,7 +33,7 @@ def main() -> None:
                         if r.status == 200:
                             health = json.loads(r.read().decode("utf-8"))
                             assert health["status"] == "ok"
-                            assert health["version"] == "0.1.0"
+                            assert health["version"] == "0.2.0"
                             ready = True
                             break
                 except Exception:

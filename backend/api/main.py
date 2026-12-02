@@ -37,8 +37,11 @@ from backend.core.jobs import job_manager
 from backend.core.models import (
     ClassificationConfig,
     ColumnMapping,
+    CompareRunsRequest,
     DNACalibrationRequest,
     ExperimentCreate,
+    FigureDataRequest,
+    FigureExportRequest,
     GateTemplateCreate,
     MappingTemplateCreate,
     PharmacologyRequest,
@@ -94,6 +97,8 @@ from backend.reporting.exporter import (
     export_single_cell_file,
     export_well_summaries_csv,
 )
+from backend.reporting.figures import FIGURE_CATALOG, build_figure_data, render_publication_figure
+from backend.statistics.comparison import compare_runs_payload
 from backend.statistics.summaries import (
     DENOMINATOR_LABELS,
     WELL_METRIC_CATALOG,
@@ -172,6 +177,7 @@ def health() -> dict[str, Any]:
         "reference_control_presets": REFERENCE_CONTROL_PRESETS,
         "denominator_labels": DENOMINATOR_LABELS,
         "well_metrics": WELL_METRIC_CATALOG,
+        "figure_catalog": FIGURE_CATALOG,
         "scientific_limitations": SCIENTIFIC_LIMITATIONS,
         "available_examples": available_examples,
     }
@@ -408,6 +414,51 @@ async def api_import_commit(
         raise HTTPException(status_code=400, detail=f"Import failed: {exc}") from exc
     finally:
         staging.unlink(missing_ok=True)
+
+
+@app.post("/api/import/commit-batch")
+async def api_import_commit_batch(
+    files: list[UploadFile] = File(...),
+    project_id: str = Form(...),
+    experiment_id: str = Form(...),
+    plate_format: int = Form(default=0),
+    coordinate_base: int = Form(default=1),
+) -> dict[str, Any]:
+    """Import multiple Harmony TXT / CSV / Excel / Parquet plate files into one experiment."""
+    if not files:
+        raise HTTPException(status_code=400, detail="At least one file is required.")
+    data_dir = get_data_dir()
+    imported: list[dict[str, Any]] = []
+    errors: list[dict[str, str]] = []
+    for f in files:
+        orig_name = f.filename or "plate.txt"
+        staging = validate_safe_path(
+            data_dir / "raw" / f"batch_{uuid.uuid4().hex}_{Path(orig_name).name}",
+            allowed_root=data_dir,
+        )
+        try:
+            with staging.open("wb") as out:
+                shutil.copyfileobj(f.file, out)
+            ds = _commit_local_file_to_dataset(
+                source_path=staging,
+                original_filename=orig_name,
+                project_id=project_id,
+                experiment_id=experiment_id,
+                dataset_name=Path(orig_name).stem,
+                plate_format=plate_format,
+                coordinate_base=coordinate_base,
+            )
+            imported.append(ds)
+        except Exception as exc:
+            errors.append({"filename": orig_name, "error": str(exc)})
+        finally:
+            staging.unlink(missing_ok=True)
+    return {
+        "imported_count": len(imported),
+        "error_count": len(errors),
+        "datasets": imported,
+        "errors": errors,
+    }
 
 
 @app.post("/api/import/load-example")
@@ -1080,7 +1131,83 @@ def api_pharmacology_fit(payload: PharmacologyRequest) -> dict[str, Any]:
         cell_lines=payload.cell_lines or None,
         absolute_threshold=payload.absolute_threshold,
         t0_wells=payload.t0_wells or None,
+        t0_baseline_override=payload.t0_baseline_override,
     )
+
+
+# ---------------------------------------------------------------------------
+# Multi-Plate / Cross-Version Comparison & Publication Scientific Figures
+# ---------------------------------------------------------------------------
+
+@app.post("/api/analysis/compare-runs")
+def api_compare_runs(payload: CompareRunsRequest) -> dict[str, Any]:
+    run_items: list[dict[str, Any]] = []
+    for rid in payload.run_ids:
+        run, ds, _, summ = _load_run_bundle(rid, denominator=payload.denominator)
+        run_items.append({"run": run, "dataset": ds, "summary": summ})
+    try:
+        return compare_runs_payload(run_items, endpoint=payload.endpoint)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/analysis/figures/data")
+def api_figure_data(payload: FigureDataRequest) -> dict[str, Any]:
+    run, ds, _, summ = _load_run_bundle(payload.run_id, denominator=payload.denominator)
+    mapping = ColumnMapping(**(ds.get("mapping") or {}))
+    try:
+        return build_figure_data(
+            figure_type=payload.figure_type,
+            classified_parquet_path=Path(run["classified_parquet_path"]),
+            mapping=mapping,
+            summary_payload=summ,
+            endpoint=payload.endpoint,
+            marker=payload.marker,
+            max_groups=payload.max_groups,
+            selected_compounds=payload.selected_compounds or None,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/exports/figures/render")
+def api_export_figure_render(payload: FigureExportRequest) -> Response:
+    run, ds, _, summ = _load_run_bundle(payload.run_id, denominator=payload.denominator)
+    mapping = ColumnMapping(**(ds.get("mapping") or {}))
+    try:
+        fig_data = build_figure_data(
+            figure_type=payload.figure_type,
+            classified_parquet_path=Path(run["classified_parquet_path"]),
+            mapping=mapping,
+            summary_payload=summ,
+            endpoint=payload.endpoint,
+            marker=payload.marker,
+            max_groups=payload.max_groups,
+            selected_compounds=payload.selected_compounds or None,
+        )
+        raw_bytes, media = render_publication_figure(
+            fig_data=fig_data,
+            fmt=payload.format,
+            width_in=payload.width_in,
+            height_in=payload.height_in,
+            dpi=payload.dpi,
+            title_override=payload.title_override,
+            x_label_override=payload.x_label_override,
+            y_label_override=payload.y_label_override,
+            font_size=payload.font_size,
+            show_error_bars=payload.show_error_bars,
+            show_legend=payload.show_legend,
+            background=payload.background,
+            color_overrides=payload.color_overrides,
+        )
+        fname = f"oncolab_{payload.figure_type}_{payload.run_id[:8]}.{payload.format}"
+        return Response(
+            content=raw_bytes,
+            media_type=media,
+            headers={"Content-Disposition": f'attachment; filename="{fname}"'},
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Figure export failed: {exc}") from exc
 
 
 # ---------------------------------------------------------------------------

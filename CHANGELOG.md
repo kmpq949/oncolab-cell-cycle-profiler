@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.2.0] — 2026-12-01 (Multi-Plate Comparison, Publication Figures Studio & Extended Edge-Case Validation)
+
+### Added
+- **Publication-Quality Scientific Figures Studio** (`backend/reporting/figures.py`, `frontend/src/views/ScientificFiguresView.tsx`):
+  - Nine customizable publication figure types: Overlaid DNA-Content Histograms (KDE), Stacked Cell-Cycle Distribution, Grouped Phase & Apoptosis Bars (Mean ± SD), Cell-Cycle Redistribution Waterfall (Δ vs Vehicle), Marker Intensity Distributions (Boxplot/Violin), Apoptosis vs Proliferation Quadrant, Potency (pEC50) vs Maximum Effect, Concentration-Dependent Phenotype Heatmap, and Time-Course Trajectory.
+  - Full customization of titles, axis labels, font sizes, error bars, legends, figure dimensions, DPI, plot backgrounds, and population color overrides.
+  - Native server-side Matplotlib vector/high-DPI export to **true vector SVG**, **true vector PDF**, **300-DPI PNG**, and **LZW-compressed 300-DPI TIFF** without silently rasterizing vector-compatible figures.
+- **Multi-Plate Batch Import & Cross-Run Comparison** (`POST /api/import/commit-batch`, `backend/statistics/comparison.py`, `frontend/src/views/ComparisonView.tsx`):
+  - Multi-file batch Harmony TXT/CSV/Excel/Parquet upload into an experiment.
+  - Cross-plate and cross-version analysis comparison with automatic DNA calibration strategy consistency checks, raw G1 peak drift spread audit, inter-run CV%, matched treatment matrix, and Pearson $r$ / Spearman $\rho$ concordance plots.
+- **Time-Zero (T0) Gated GI50 & GR50 Pharmacology**:
+  - Computes true `GI50` / `Gmax` and Hafner et al. `GR50` / `GRmax` strictly when explicit on-plate T0 wells or separate-plate T0 baseline cell counts are provided; continues to refuse GI50/GR50 from endpoint DMSO normalization alone.
+- **Expanded Harmony Format & Biological Edge-Case Verification** (`tests/test_v02_features.py`):
+  - Harmony 4.9 UTF-16LE encoding, preamble without `[Data]` marker, `[Object Results]` marker, 0-based coordinates, and custom user-defined column names.
+  - Synthetic Section 25 edge cases: aneuploid & 1.45× batch-shifted DNA calibration invariance, overlapping broad DNA peaks, weak EdU staining warnings, dual EdU+/pH3+ and atypical pH3+ `Marker_Conflict`, fragmented apoptotic `Ambiguous` phase preserving `Apoptotic (CC3+)`, and bootstrap threshold stability (CV < 3%).
+
 ## [0.1.0] — 2026-12-01 (Research Evaluation Release)
 
 ### Added

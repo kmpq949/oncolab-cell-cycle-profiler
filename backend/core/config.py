@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 APP_NAME = "OncoLab Studio — Cell Cycle & Apoptosis Profiler"
-APP_VERSION = "0.1.0"
+APP_VERSION = "0.2.0"
 RUO_NOTICE = (
     "Research Use Only (RUO). Not for clinical, diagnostic, or therapeutic use. "
     "All analyses run locally with zero external telemetry."

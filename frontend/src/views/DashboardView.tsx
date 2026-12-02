@@ -103,7 +103,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       <div className="flex items-start gap-3 rounded-lg border border-amber-300/80 dark:border-amber-700/70 bg-amber-50/90 dark:bg-amber-950/30 p-3.5 text-xs text-amber-950 dark:text-amber-200">
         <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
         <div>
-          <span className="font-semibold">Research Use Only (RUO) — v0.1.0 Evaluation Release:</span>{' '}
+          <span className="font-semibold">Research Use Only (RUO) — v0.2.0 Release:</span>{' '}
           Designed for local-first in vitro oncology high-content microscopy analysis (Revvity/PerkinElmer Operetta Harmony TXT exports).
           All data remains strictly on local storage with zero external telemetry or cloud transmission.
         </div>

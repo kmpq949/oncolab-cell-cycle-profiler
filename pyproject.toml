@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "oncolab-cell-cycle-profiler"
-version = "0.1.0"
+version = "0.2.0"
 description = "OncoLab Studio — Cell Cycle & Apoptosis Profiler (Research Use Only)"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
@@ -26,6 +26,8 @@ dependencies = [
     "xlsxwriter>=3.2.0,<4.0.0",
     "openpyxl>=3.1.5,<4.0.0",
     "psutil>=6.0.0,<8.0.0",
+    "matplotlib>=3.9.0,<4.0.0",
+    "pillow>=11.0.0,<14.0.0",
 ]
 
 [project.optional-dependencies]

@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import {
   Activity,
+  BarChart3,
   Download,
   FlaskConical,
+  GitCompare,
   Grid,
   Grid3X3,
   LayoutDashboard,
@@ -24,6 +26,7 @@ import type {
   Project,
   QCConfig,
 } from './types/api';
+import { ComparisonView } from './views/ComparisonView';
 import { DashboardView } from './views/DashboardView';
 import { ExportAndHistoryView } from './views/ExportAndHistoryView';
 import { ImportMappingView } from './views/ImportMappingView';
@@ -31,6 +34,7 @@ import { PharmacologyView } from './views/PharmacologyView';
 import { PlateMapDesignerView } from './views/PlateMapDesignerView';
 import { PlateViewerAndAnalysisView } from './views/PlateViewerAndAnalysisView';
 import { QCAndCalibrationView } from './views/QCAndCalibrationView';
+import { ScientificFiguresView } from './views/ScientificFiguresView';
 import { ThresholdsAndGatingView } from './views/ThresholdsAndGatingView';
 
 const DEFAULT_QC: QCConfig = {
@@ -91,6 +95,7 @@ export const App: React.FC = () => {
   const [experiments, setExperiments] = useState<Experiment[]>([]);
   const [datasets, setDatasets] = useState<Dataset[]>([]);
   const [runs, setRuns] = useState<AnalysisRun[]>([]);
+  const [allRuns, setAllRuns] = useState<AnalysisRun[]>([]);
 
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [activeExperiment, setActiveExperiment] = useState<Experiment | null>(null);
@@ -114,7 +119,7 @@ export const App: React.FC = () => {
   }, [darkMode]);
 
   const refreshWorkspace = async () => {
-    const [h, projs, exps, dss, allRuns] = await Promise.all([
+    const [h, projs, exps, dss, fetchedRuns] = await Promise.all([
       api.health(),
       api.listProjects(),
       api.listExperiments(),
@@ -125,14 +130,15 @@ export const App: React.FC = () => {
     setProjects(projs);
     setExperiments(exps);
     setDatasets(dss);
-    setRuns(allRuns);
+    setRuns(fetchedRuns);
+    setAllRuns(fetchedRuns);
     if (!activeProject && projs.length > 0) setActiveProject(projs[0]);
     if (!activeExperiment && exps.length > 0) setActiveExperiment(exps[0]);
     if (!activeDataset && dss.length > 0) {
       const fullDs = await api.getDataset(dss[0].id);
       setActiveDataset(fullDs);
     }
-    if (!activeRun && allRuns.length > 0) setActiveRun(allRuns[0]);
+    if (!activeRun && fetchedRuns.length > 0) setActiveRun(fetchedRuns[0]);
   };
 
   useEffect(() => {
@@ -204,7 +210,11 @@ export const App: React.FC = () => {
     },
     {
       title: 'Results & Settings',
-      items: [{ id: 'export', label: 'Export Center & History', icon: Download }],
+      items: [
+        { id: 'figures', label: 'Scientific Figures Studio', icon: BarChart3 },
+        { id: 'compare', label: 'Multi-Plate Comparison', icon: GitCompare },
+        { id: 'export', label: 'Export Center & History', icon: Download },
+      ],
     },
   ];
 
@@ -221,7 +231,7 @@ export const App: React.FC = () => {
               OncoLab Studio — Cell Cycle &amp; Apoptosis Profiler
             </div>
             <div className="text-[11px] text-slate-300">
-              v0.1.0 • Local-First High-Content Screening Analysis
+              v0.2.0 • Local-First High-Content Screening Analysis
             </div>
           </div>
           <span className="ml-2 px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[10px] font-semibold uppercase tracking-wider">
@@ -398,6 +408,7 @@ export const App: React.FC = () => {
                 if (activeDataset) {
                   setRuns(await api.listRuns(activeDataset.id));
                 }
+                setAllRuns(await api.listRuns());
               }}
               darkMode={darkMode}
               onNavigate={setActiveTab}
@@ -421,6 +432,22 @@ export const App: React.FC = () => {
               denominator={denominator}
               darkMode={darkMode}
               onNavigate={setActiveTab}
+            />
+          )}
+
+          {activeTab === 'figures' && (
+            <ScientificFiguresView
+              activeRun={activeRun}
+              denominator={denominator}
+              darkMode={darkMode}
+            />
+          )}
+
+          {activeTab === 'compare' && (
+            <ComparisonView
+              allRuns={allRuns}
+              denominator={denominator}
+              darkMode={darkMode}
             />
           )}
 

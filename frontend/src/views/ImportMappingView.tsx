@@ -172,6 +172,42 @@ export const ImportMappingView: React.FC<ImportMappingViewProps> = ({
     setBrowserOffset(clamped);
   };
 
+  const handleBatchImport = async (files: FileList) => {
+    const fileArr = Array.from(files);
+    if (fileArr.length === 0) return;
+    setBusy(true);
+    setMsg(`Batch importing ${fileArr.length} plate file(s)...`);
+    try {
+      let pid = activeProject?.id;
+      let eid = activeExperiment?.id;
+      if (!pid) {
+        const p = await api.createProject('Multi-Plate Oncology Project', 'Auto-created on batch import');
+        pid = p.id;
+      }
+      if (!eid) {
+        const ex = await api.createExperiment(pid, 'Multi-Plate Experiment', '');
+        eid = ex.id;
+      }
+      const res = await api.commitBatchImport(fileArr, {
+        project_id: pid,
+        experiment_id: eid,
+        plate_format: plateFormat,
+        coordinate_base: coordBase,
+      });
+      if (res.datasets.length > 0) {
+        await onDatasetReady(res.datasets[0]);
+      }
+      setMsg(
+        `Batch import finished: ${res.imported_count} plate(s) imported` +
+          (res.error_count > 0 ? `, ${res.error_count} failed.` : '.')
+      );
+    } catch (err: any) {
+      setMsg(`Batch import error: ${err.message}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <div className="space-y-5">
       {/* Native Harmony TXT / Generic Import Card */}
@@ -187,18 +223,32 @@ export const ImportMappingView: React.FC<ImportMappingViewProps> = ({
               TSV, CSV, Excel (.xlsx), or Parquet into a local Parquet cache. Original source files are archived untouched.
             </p>
           </div>
-          <label className="sci-btn-primary cursor-pointer">
-            <Upload className="h-3.5 w-3.5" /> Select Harmony TXT / CSV / XLSX / Parquet
-            <input
-              type="file"
-              accept=".txt,.tsv,.csv,.xlsx,.xls,.parquet"
-              className="hidden"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (f) handlePreview(f);
-              }}
-            />
-          </label>
+          <div className="flex flex-wrap gap-2">
+            <label className="sci-btn-primary cursor-pointer">
+              <Upload className="h-3.5 w-3.5" /> Select Single File (Preview)
+              <input
+                type="file"
+                accept=".txt,.tsv,.csv,.xlsx,.xls,.parquet"
+                className="hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) handlePreview(f);
+                }}
+              />
+            </label>
+            <label className="sci-btn-secondary cursor-pointer">
+              <Upload className="h-3.5 w-3.5" /> Batch Import Multiple Plates
+              <input
+                type="file"
+                multiple
+                accept=".txt,.tsv,.csv,.xlsx,.xls,.parquet"
+                className="hidden"
+                onChange={(e) => {
+                  if (e.target.files && e.target.files.length > 0) handleBatchImport(e.target.files);
+                }}
+              />
+            </label>
+          </div>
         </div>
 
         {/* Manual fallback override controls */}

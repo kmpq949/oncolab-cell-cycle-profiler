@@ -24,7 +24,7 @@ def api_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> TestClient:
 def test_security_rejects_non_localhost_origin(api_client: TestClient) -> None:
     r_ok = api_client.get("/api/health", headers={"Origin": "http://127.0.0.1:5173"})
     assert r_ok.status_code == 200
-    assert r_ok.json()["version"] == "0.1.0"
+    assert r_ok.json()["version"] == "0.2.0"
 
     r_bad = api_client.get("/api/health", headers={"Origin": "https://evil.example.com"})
     assert r_bad.status_code == 403

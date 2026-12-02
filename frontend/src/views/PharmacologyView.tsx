@@ -37,6 +37,8 @@ export const PharmacologyView: React.FC<PharmacologyViewProps> = ({
   const [model, setModel] = useState<'4pl' | '3pl'>('4pl');
   const [direction, setDirection] = useState<'auto' | 'decreasing' | 'increasing'>('auto');
   const [absThreshold, setAbsThreshold] = useState('');
+  const [t0Wells, setT0Wells] = useState('');
+  const [t0Override, setT0Override] = useState('');
   const [result, setResult] = useState<any | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -53,6 +55,11 @@ export const PharmacologyView: React.FC<PharmacologyViewProps> = ({
         model,
         direction,
         absolute_threshold: absThreshold !== '' ? Number(absThreshold) : null,
+        t0_wells: t0Wells
+          .split(',')
+          .map((s) => s.trim().toUpperCase())
+          .filter(Boolean),
+        t0_baseline_override: t0Override !== '' ? Number(t0Override) : null,
       });
       setResult(res);
     } catch (e: any) {
@@ -125,21 +132,21 @@ export const PharmacologyView: React.FC<PharmacologyViewProps> = ({
               Concentration-Response Pharmacology Engine (3PL / 4PL)
             </h2>
             <p className="text-xs text-slate-500">
-              Uses individual wells as the experimental unit (never single cells). Absolute IC50 is withheld if threshold is not reached; GI50/GR50 requires Time-Zero (T0) wells.
+              Uses individual wells as the experimental unit (never single cells). Absolute IC50 is withheld if threshold is not reached; GI50/GR50 requires Time-Zero (T0) measurements.
             </p>
           </div>
           <div className="flex gap-2">
             <button type="button" disabled={busy} onClick={handleFit} className="sci-btn-primary">
               <Activity className="h-3.5 w-3.5" /> Fit Dose-Response Curves
             </button>
-            <button type="button" onClick={() => onNavigate('export')} className="sci-btn-secondary">
-              Next: Export &amp; Reports →
+            <button type="button" onClick={() => onNavigate('figures')} className="sci-btn-secondary">
+              Next: Scientific Figures →
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
-          <div>
+        <div className="grid grid-cols-1 md:grid-cols-6 gap-3 text-xs">
+          <div className="md:col-span-2">
             <label className="block font-medium mb-1">Quantitative Endpoint</label>
             <select value={endpoint} onChange={(e) => setEndpoint(e.target.value)} className="sci-input">
               {PHARM_ENDPOINTS.map((ep) => (
@@ -157,21 +164,42 @@ export const PharmacologyView: React.FC<PharmacologyViewProps> = ({
           <div>
             <label className="block font-medium mb-1">Response Direction</label>
             <select value={direction} onChange={(e) => setDirection(e.target.value as any)} className="sci-input">
-              <option value="auto">Auto-detect per compound</option>
-              <option value="decreasing">Decreasing (Inhibition)</option>
-              <option value="increasing">Increasing (Induction)</option>
+              <option value="auto">Auto-detect</option>
+              <option value="decreasing">Decreasing</option>
+              <option value="increasing">Increasing</option>
             </select>
           </div>
           <div>
-            <label className="block font-medium mb-1">Absolute Threshold (optional)</label>
+            <label className="block font-medium mb-1">Abs Threshold (opt.)</label>
             <input
               type="number"
               step="any"
-              placeholder="e.g. 50 (only reported if crossed)"
+              placeholder="e.g. 50"
               value={absThreshold}
               onChange={(e) => setAbsThreshold(e.target.value)}
               className="sci-input"
             />
+          </div>
+          <div>
+            <label className="block font-medium mb-1">T0 Baseline / Wells (GI50/GR50)</label>
+            <div className="flex gap-1">
+              <input
+                type="number"
+                step="any"
+                placeholder="T0 count"
+                value={t0Override}
+                onChange={(e) => setT0Override(e.target.value)}
+                className="sci-input"
+                title="Optional separate-plate T0 baseline cell count"
+              />
+              <input
+                placeholder="A01,A02"
+                value={t0Wells}
+                onChange={(e) => setT0Wells(e.target.value)}
+                className="sci-input"
+                title="Optional on-plate T0 wells"
+              />
+            </div>
           </div>
         </div>
 
@@ -224,6 +252,8 @@ export const PharmacologyView: React.FC<PharmacologyViewProps> = ({
                   <th className="px-2.5 py-2 text-left">Dir</th>
                   <th className="px-2.5 py-2 text-right">Rel EC50/IC50 (nM)</th>
                   <th className="px-2.5 py-2 text-right">95% CI (µM)</th>
+                  {result.t0_provided && <th className="px-2.5 py-2 text-right">GI50 (µM)</th>}
+                  {result.t0_provided && <th className="px-2.5 py-2 text-right">GR50 (µM) / GRmax</th>}
                   <th className="px-2.5 py-2 text-right">Emax</th>
                   <th className="px-2.5 py-2 text-right">Hill</th>
                   <th className="px-2.5 py-2 text-right">AUC</th>
@@ -245,6 +275,14 @@ export const PharmacologyView: React.FC<PharmacologyViewProps> = ({
                         ? `[${f.ec50_ci95_low_uM.toExponential(2)}, ${f.ec50_ci95_high_uM.toExponential(2)}]`
                         : '—'}
                     </td>
+                    {result.t0_provided && (
+                      <td className="px-2.5 py-2 text-right font-mono">{f.gi50_uM ?? '—'}</td>
+                    )}
+                    {result.t0_provided && (
+                      <td className="px-2.5 py-2 text-right font-mono">
+                        {f.gr50_uM ?? '—'} / {f.grmax ?? '—'}
+                      </td>
+                    )}
                     <td className="px-2.5 py-2 text-right font-mono">{f.emax_fitted ?? '—'}</td>
                     <td className="px-2.5 py-2 text-right font-mono">{f.hill_slope ?? '—'}</td>
                     <td className="px-2.5 py-2 text-right font-mono">{f.auc_log10 ?? '—'}</td>
@@ -255,7 +293,7 @@ export const PharmacologyView: React.FC<PharmacologyViewProps> = ({
               </tbody>
             </table>
             <div className="text-[11px] text-slate-500 mt-3">
-              GI50/GR50 Policy: {result.t0_provided ? 'Time-Zero (T0) wells provided.' : 'Not computed — requires explicit Time-Zero (T0) measurements; never calculated from endpoint DMSO normalization alone.'}
+              GI50/GR50 Policy: {result.t0_provided ? 'Time-Zero (T0) baseline supplied — GI50 & Hafner GR50/GRmax computed where growth threshold is crossed.' : 'Not computed — requires explicit Time-Zero (T0) measurements; never calculated from endpoint DMSO normalization alone.'}
             </div>
           </div>
         </>

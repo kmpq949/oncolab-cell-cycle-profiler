@@ -8,17 +8,18 @@
 - **Phase 4 — Pharmacology (Core Completed)**: Replicate-aware 3PL/4PL logistic dose-response fitting, relative EC50/IC50 with 95% CIs, absolute potency guardrail, Emax, Hill slope, AUC, $R^2$/RMSE/residuals, and T0-only GI50/GR50 guardrail.
 - **Phase 5 — Reporting & Synthetic Validation (Core Completed)**: Single-cell CSV/Parquet export, well CSV, 13-sheet XlsxWriter Excel report, GraphPad Prism CSV, offline HTML report, reproducible JSON manifest, project archive export, ground-truth synthetic validation (96 & 384-well), and 100k/1M/5M real benchmarks.
 
-## Release v0.2.0 (Planned Next Phase)
+## Release v0.2.0 (Current — Multi-Plate Comparison, Figures Studio & Extended Edge-Case Validation)
 
-1. **Real Instrument Verification**: Regression testing against real Revvity/PerkinElmer Operetta / Operetta CLS Harmony 4.x & 5.x TXT exports across multiple core facilities and staining protocols.
-2. **Multi-Plate & Multi-Batch Experiment Comparisons**: Cross-plate normalization review, batch-specific frozen threshold sets, and comparative multi-compound / multi-cell-line pharmacology overlays.
-3. **Additional Publication Figures & Native PDF Export**: Overlaid multi-well DNA histograms, violin/boxplots, waterfall plots, apoptosis-vs-proliferation quadrants, potency-vs-Emax plots, time-course plots, and native vector PDF/TIFF export.
-4. **Windows x64 End-to-End Packaging & Installer Verification**: Automated CI Windows packaging validation and standalone desktop launcher verification.
+- **Multi-Plate Batch Import & Cross-Run Comparison (Completed)**: Batch multi-file Harmony import (`POST /api/import/commit-batch`), cross-plate & cross-version comparison engine (`backend/statistics/comparison.py`), DNA peak drift & calibration consistency audits, matched treatment matrix, inter-run CV%, and Pearson/Spearman concordance.
+- **Publication Scientific Figures Studio & True Vector/TIFF Export (Completed)**: 9 customizable scientific figure types with interactive Plotly preview and native vector SVG, vector PDF, 300-DPI PNG, and 300-DPI TIFF export (`backend/reporting/figures.py`).
+- **Time-Zero (T0) GI50 & GR50 Pharmacology (Completed)**: Genuine Hafner `GR50`/`GRmax` and `GI50`/`Gmax` strictly gated on explicit T0 baseline wells or separate-plate T0 measurements.
+- **Extended Harmony Variants & Section 25 Biological Edge-Case Suite (Completed)**: UTF-16LE, missing `[Data]`, `[Object Results]`, 0-based coordinates, aneuploid/batch-shifted calibration, overlapping DNA, weak staining, ambiguous marker conflicts, and bootstrap threshold stability tests.
 
-## Release v0.3.0+ (Phase 6 — Advanced Exploratory & 3D Modules)
+## Release v0.3.0 (Planned Next Phase — Real Instrument Verification & Phase 6 Advanced Modules)
 
-- Exploratory phenotypic embeddings (PCA, UMAP, PHATE, HDBSCAN, K-means) strictly separated from marker-based biological cell-cycle assignment.
-- Supervised ML cell-cycle classifier (Random Forest / Gradient Boosting) with probability calibration and held-out biological experiment validation.
-- 3D Spheroid & Patient-Derived Organoid (PDO) per-organoid heterogeneity, depth attenuation diagnostics, and core-vs-periphery spatial analysis.
-- Optional enterprise-approved AI interpretation adapter (disabled by default; strictly read-only).
-- Integration into the modular OncoLab Studio platform.
+1. **Real Instrument Regression Verification**: Validate against anonymized real Revvity/PerkinElmer Operetta / Operetta CLS Harmony 4.x & 5.x TXT exports, manual Harmony classifications, and orthogonal flow cytometry datasets.
+2. **Windows x64 Host Verification & Standalone Packaging**: End-to-end installer and runtime validation on a Windows 10/11 x64 host.
+3. **Exploratory High-Dimensional Phenotyping (Phase 6)**: PCA, UMAP, PHATE, HDBSCAN, and K-means strictly separated from marker-based biological cell-cycle assignment.
+4. **Supervised ML Cell-Cycle Classifier**: Random Forest / Gradient Boosting with probability calibration evaluated strictly on held-out biological experiments.
+5. **3D Spheroid & Patient-Derived Organoid (PDO) Spatial Profiler**: Per-organoid heterogeneity, depth-attenuation diagnostics, and peripheral-vs-central composition analysis.
+6. **Optional Enterprise-Approved AI Interpretation Adapter**: Disabled by default; strictly read-only.

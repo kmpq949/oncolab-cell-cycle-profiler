@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+
+# Local application data, raw experimental files, caches, databases, exports
+data/
+workspace/
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+*.parquet
+*.feather
+exports/
+logs/
+*.log
+
+# Confidential / raw instrument files (except explicitly tracked synthetic fixtures in examples/)
+*.nd2
+*.lif
+*.czi
+*.tif
+*.tiff
+*.xlsx
+*.xls
+!examples/**/*.csv
+!examples/**/*.txt
+!examples/**/*.json
+
+# Credentials & environment
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

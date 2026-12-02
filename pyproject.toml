@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "oncolab-cell-cycle-profiler"
+version = "0.1.0"
+description = "OncoLab Studio — Cell Cycle & Apoptosis Profiler (Research Use Only)"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+authors = [
+    { name = "OncoLab Studio Development Team" }
+]
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn[standard]>=0.32.0,<1.0.0",
+    "pydantic>=2.9.0,<3.0.0",
+    "python-multipart>=0.0.12,<1.0.0",
+    "polars>=1.12.0,<2.0.0",
+    "duckdb>=1.1.0,<2.0.0",
+    "pyarrow>=23.0.1,<24.0.0",
+    "numpy>=2.0.0,<3.0.0",
+    "scipy>=1.14.0,<2.0.0",
+    "scikit-learn>=1.5.0,<2.0.0",
+    "statsmodels>=0.14.0,<1.0.0",
+    "xlsxwriter>=3.2.0,<4.0.0",
+    "openpyxl>=3.1.5,<4.0.0",
+    "psutil>=6.0.0,<8.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<10.0.0",
+    "pytest-cov>=6.0.0,<8.0.0",
+    "httpx>=0.27.0,<1.0.0",
+    "ruff>=0.8.0,<1.0.0",
+    "pip-audit>=2.7.0,<3.0.0",
+]
+
+[project.scripts]
+oncolab-profiler = "backend.api.main:run_server"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+markers = [
+    "unit: Fast unit tests",
+    "integration: Backend API and persistence integration tests",
+    "scientific: Ground-truth synthetic scientific validation tests",
+    "performance: Measured timing and memory benchmarks",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 105
+extend-exclude = ["frontend", ".venv", "packaging"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S"]
+ignore = [
+    "E501",
+    "S101",
+    "B008",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106", "S603", "S607"]
+"scripts/**/*.py" = ["S101", "S310", "S603"]
+"benchmarks/**/*.py" = ["S101", "S311"]
+"examples/**/*.py" = ["S311"]
+"validation/**/*.py" = ["S101", "S311"]
